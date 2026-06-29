@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چک‌نگار | ثبت و خروجی اکسل چک‌های آب و فاضلاب اردبیل</title>
+<style>
+:root{
+  --bg-void:#0a0f14;
+  --bg-surface:#121922;
+  --bg-surface-2:#1a2330;
+  --bg-surface-3:#212c3a;
+  --accent:#22d3c8;
+  --accent-dim:#1a9d95;
+  --gold:#e8b339;
+  --text:#e8edf2;
+  --text-muted:#8a99a8;
+  --danger:#ef4565;
+  --success:#34d399;
+  --border:#25303d;
+  --font-main:'Vazirmatn','IRANSans','Tahoma','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:radial-gradient(circle at 80% -10%, #0f2530 0%, var(--bg-void) 45%) fixed, var(--bg-void);
+  color:var(--text);
+  font-family:var(--font-main);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.6;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:var(--bg-surface-3);border-radius:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+a{color:var(--accent);}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+
+/* ---------- header ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(18,25,34,0.9), rgba(18,25,34,0.5));
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);
+  flex-wrap:wrap;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dim));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#06201d;font-weight:900;
+  box-shadow:0 0 22px rgba(34,211,200,0.45);
+  flex-shrink:0;
+}
+.brand-text h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.2px;}
+.brand-text p{font-size:12px;margin:2px 0 0;color:var(--text-muted);}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+.btn{
+  border:1px solid var(--border);background:var(--bg-surface-2);color:var(--text);
+  padding:9px 16px;border-radius:9px;font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:#06201d;border:none;box-shadow:0 4px 18px rgba(34,211,200,0.25);}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-danger{color:var(--danger);}
+.btn-danger:hover{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset;}
+.btn-gold{color:var(--gold);}
+.btn-gold:hover{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:7px;}
+.btn-icon{padding:8px;border-radius:8px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:22px 28px 80px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+@media (max-width:880px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+.stat-card{
+  background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;position:relative;overflow:hidden;
+}
+.stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(34,211,200,0.06),transparent 60%);}
+.stat-label{font-size:12px;color:var(--text-muted);margin-bottom:6px;}
+.stat-value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;}
+.stat-value.gold{color:var(--gold);}
+.stat-value.cyan{color:var(--accent);}
+
+.main-grid{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start;}
+@media (max-width:980px){.main-grid{grid-template-columns:1fr;}}
+
+/* ---------- check card (signature element) ---------- */
+.check-card{
+  background:
+    repeating-linear-gradient(90deg, var(--bg-surface) 0 10px, var(--bg-surface-2) 10px 11px) bottom / 100% 1px no-repeat,
+    radial-gradient(circle at 100% 0%, rgba(34,211,200,0.10), transparent 55%),
+    var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:16px 16px 4px 4px;
+  position:sticky;top:96px;
+  box-shadow:0 0 0 1px rgba(34,211,200,0.07), 0 20px 50px -20px rgba(0,0,0,0.6);
+}
+.check-card-inner{padding:20px 20px 26px;position:relative;}
+.check-card::before{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:14px;
+  background-image:radial-gradient(circle at 8px 0, transparent 7px, var(--bg-void) 7.5px);
+  background-size:16px 14px;background-repeat:repeat-x;
+}
+.watermark{
+  position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:2px;color:rgba(34,211,200,0.35);
+  text-transform:uppercase;font-weight:700;
+}
+.check-serial-no{position:absolute;top:12px;right:18px;font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.check-card h2{font-size:16px;margin:26px 0 16px;display:flex;align-items:center;gap:8px;}
+.check-card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:6px;}
+.field-row{display:flex;gap:8px;}
+.input-wrap{position:relative;flex:1;}
+input[type=text],input[type=number],textarea,select{
+  width:100%;background:var(--bg-surface-3);border:1px solid var(--border);color:var(--text);
+  padding:10px 12px;border-radius:9px;font-size:14px;transition:border-color .15s;
+}
+textarea{resize:vertical;min-height:54px;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,200,0.12);}
+.input-wrap input{padding-left:38px;}
+/* Numeric fields filled by voice (serial/sayadi/mobile/amount) are forced RTL +
+   right-aligned explicitly. Without this, a value set programmatically via JS
+   (rather than typed by the person) can render left-aligned / in an unexpected
+   bidi order in some browsers, since digits are "weak" characters in the Unicode
+   bidi algorithm and don't reliably inherit the page's dir="rtl" on their own. */
+#fSerialNumber, #fSayadiNumber, #fMobile, #fAmount, #fFileNumber {
+  direction: rtl; text-align: right; unicode-bidi: plaintext;
+}
+.mic-btn{
+  position:absolute;left:4px;top:4px;bottom:4px;width:32px;border-radius:7px;border:none;
+  background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.mic-btn:hover{color:var(--accent);background:rgba(34,211,200,0.1);}
+.mic-btn.listening{color:#fff;background:var(--danger);animation:pulse 1.1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,69,101,.6);}70%{box-shadow:0 0 0 8px rgba(239,69,101,0);}100%{box-shadow:0 0 0 0 rgba(239,69,101,0);}}
+
+.date-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:6px;}
+.amount-words{font-size:12px;color:var(--gold);margin-top:6px;min-height:16px;line-height:1.5;}
+.form-actions{display:flex;gap:8px;margin-top:18px;}
+.form-actions .btn{flex:1;justify-content:center;}
+.dup-warning{background:rgba(239,69,101,0.1);border:1px solid rgba(239,69,101,0.4);color:#ffb3c0;font-size:12px;padding:8px 10px;border-radius:8px;margin-top:8px;}
+
+/* ---------- right panel ---------- */
+.panel{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:18px 18px 8px;}
+.panel-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.panel-head h2{font-size:15px;margin:0;}
+.batch-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.search-box{position:relative;}
+.search-box input{padding-right:32px;width:220px;}
+.search-box .ic{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{
+  position:sticky;top:0;background:var(--bg-surface-2);color:var(--text-muted);
+  font-weight:700;text-align:right;padding:10px 10px;border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+thead th:hover{color:var(--accent);}
+tbody td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:hover{background:rgba(34,211,200,0.04);}
+.amount-cell{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold);white-space:nowrap;}
+.badge{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap;}
+.badge-pending{background:rgba(232,179,57,0.15);color:var(--gold);}
+.badge-cleared{background:rgba(52,211,153,0.15);color:var(--success);}
+.badge-bounced{background:rgba(239,69,101,0.15);color:var(--danger);}
+.row-actions{display:flex;gap:4px;}
+.table-scroll{overflow:auto;max-height:62vh;border-radius:10px;}
+tbody tr{touch-action:pan-y;}
+.empty-state{padding:50px 20px;text-align:center;color:var(--text-muted);}
+.empty-state .big{font-size:32px;margin-bottom:8px;}
+
+.foot-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 4px 6px;border-top:1px solid var(--border);margin-top:6px;}
+.foot-total{font-size:13px;color:var(--text-muted);}
+.foot-total b{color:var(--gold);font-variant-numeric:tabular-nums;}
+
+.toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.toast{
+  background:var(--bg-surface-3);border:1px solid var(--accent);color:var(--text);
+  padding:10px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  animation:toastin .2s ease;
+}
+.toast.err{border-color:var(--danger);}
+@keyframes toastin{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+.modal-bg{position:fixed;inset:0;background:rgba(5,8,11,0.7);display:flex;align-items:center;justify-content:center;z-index:300;padding:20px;}
+.modal{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:420px;width:100%;}
+.modal h3{margin:0 0 14px;font-size:16px;}
+.modal-actions{display:flex;gap:8px;margin-top:18px;}
+.modal-actions .btn{flex:1;justify-content:center;}
+.hidden{display:none !important;}
+
+.helper-note{font-size:11.5px;color:var(--text-muted);margin-top:10px;line-height:1.7;}
+.voice-unsupported{opacity:.4;pointer-events:none;}
+
+.print-header{display:none;}
+
+@media print{
+  .topbar,.check-card,.batch-controls,.foot-bar .btn,.row-actions,.no-print,.toast-wrap,.modal-bg{display:none !important;}
+  body{background:#fff;color:#000;}
+  .wrap{padding:0;max-width:100%;}
+  .main-grid{grid-template-columns:1fr !important;}
+  .print-header{display:block;margin-bottom:16px;border-bottom:2px solid #000;padding-bottom:10px;}
+  .print-header h1{font-size:18px;margin:0 0 4px;}
+  .print-header p{font-size:12px;margin:0;color:#333;}
+  .stats-row{grid-template-columns:repeat(4,1fr);margin-bottom:16px;}
+  .stat-card{background:#fff;border:1px solid #999;box-shadow:none;}
+  .stat-card::after{display:none;}
+  .stat-value,.stat-label{color:#000 !important;}
+  .panel{background:#fff;border:none;padding:0;}
+  .panel-head{margin-bottom:10px;}
+  .table-scroll{max-height:none;overflow:visible;}
+  table{font-size:11px;}
+  thead th{position:static;background:#eee;color:#000 !important;}
+  tbody td{border-color:#ccc;color:#000 !important;}
+  .amount-cell{color:#000 !important;}
+  .badge{border:1px solid #999;background:#fff !important;color:#000 !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">چ</div>
+    <div class="brand-text">
+      <h1>چک‌نگار</h1>
+      <p>ثبت و خروجی اکسل چک‌های شرکت آب و فاضلاب اردبیل</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="btnPrint">🖨 چاپ لیست</button>
+    <button class="btn" id="btnExportJson">📦 پشتیبان‌گیری</button>
+    <button class="btn" id="btnImportJson">📥 بازیابی</button>
+    <input type="file" id="fileImport" accept=".json" class="hidden">
+    <button class="btn" id="btnPinSettings">🔒 رمز برنامه</button>
+    <button class="btn" id="btnTrendChart">📊 نمودار روند</button>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="lockScreen" style="z-index:500;">
+  <div class="modal" style="text-align:center;">
+    <h3>🔒 چک‌نگار قفل است</h3>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">برای ادامه رمز عبور را وارد کنید</p>
+    <input type="password" id="lockPinInput" inputmode="numeric" placeholder="رمز عبور" style="text-align:center;font-size:20px;letter-spacing:4px;width:100%;background:var(--bg-surface-3);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:9px;">
+    <div id="lockError" style="color:var(--danger);font-size:12px;margin-top:8px;min-height:16px;"></div>
+    <button class="btn btn-primary" id="btnUnlock" style="width:100%;justify-content:center;margin-top:12px;">باز کردن</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="print-header">
+    <h1>گزارش چک‌های شرکت آب و فاضلاب اردبیل</h1>
+    <p id="printDateLine"></p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">تعداد چک‌ها (دسته جاری)</div>
+      <div class="stat-value cyan" id="statCount">۰</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">جمع مبلغ (ریال)</div>
+      <div class="stat-value gold" id="statTotal">۰</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">در انتظار وصول</div>
+      <div class="stat-value" id="statPending">۰</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">ثبت‌شده امروز</div>
+      <div class="stat-value" id="statToday">۰</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- entry form -->
+    <div class="check-card">
+      <div class="check-card-inner">
+        <div class="watermark">آبفا اردبیل</div>
+        <div class="check-serial-no" id="formSerialBadge">چک جدید</div>
+        <h2><span class="dot"></span> ثبت چک جدید</h2>
+
+        <button class="btn btn-primary" id="btnFullDictation" style="width:100%;justify-content:center;margin-bottom:8px;">🎙 پر کردن کل فرم با صدا</button>
+        <button class="btn" id="btnOpenScanner" style="width:100%;justify-content:center;margin-bottom:4px;background:linear-gradient(135deg,#2a3f52,#1c2b3a);border-color:var(--accent);">📷 اسکن چک</button>
+        <div class="helper-note" style="margin-top:0;margin-bottom:10px;">
+          📡 بار اول، مرورگر باید موتورهای تشخیص تصویر را (یک‌بار، ~۱۰ مگابایت) از اینترنت بگیرد. بعد از آن، تا وقتی کش مرورگر را پاک نکنید، نیازی به اینترنت نیست.<br>
+          🔒 خود عکس چک هرگز ذخیره یا به جایی ارسال نمی‌شود — فقط همان چند کلمه‌ی استخراج‌شده وارد فرم می‌شود.
+        </div>
+        <div class="helper-note" style="margin-top:-6px;margin-bottom:14px;" id="dictationHint">
+          مثال: «نام مشترک احمد محمدی، شماره سریال صد و بیست و سه، تاریخ سررسید پنجم تیر، مبلغ پانزده میلیون تومان، از بانک ملی شعبه مرکزی، بابت آب، صاحب چک رضا کریمی، موبایل ۰۹۱۴۱۲۳۴۵۶۷، منطقه ۲»<br>
+          💡 شماره موبایل (۱۱ رقمی) و شماره صیادی (۱۶ رقمی) حتی بدون گفتن کلمهٔ «موبایل» یا «صیادی» هم تشخیص داده می‌شوند.
+        </div>
+        <div class="helper-note" style="margin-top:-2px;margin-bottom:14px;">
+          هر فیلد را هم می‌توانید جدا با دکمهٔ 🎤 کنار همان فیلد پر کنید.
+        </div>
+
+        <div class="field">
+          <label>دسته‌بندی</label>
+          <div class="field-row">
+            <select id="batchSelect" style="flex:1"></select>
+            <button class="btn btn-icon btn-sm" id="btnNewBatch" title="دسته جدید">➕</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>نام و نام خانوادگی مشترک</label>
+          <div class="input-wrap">
+            <input type="text" id="fSubscriberName" placeholder="نام مشترک آب/فاضلاب">
+            <button class="mic-btn" data-target="fSubscriberName" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>پرونده</label>
+          <div class="input-wrap">
+            <input type="text" id="fFileNumber" placeholder="شماره پرونده مشترک">
+            <button class="mic-btn" data-target="fFileNumber" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>شماره سریال</label>
+          <div class="input-wrap">
+            <input type="text" id="fSerialNumber" placeholder="مثلاً ۱۲۳۴۵۶">
+            <button class="mic-btn" data-target="fSerialNumber" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>شماره صیادی (۱۶ رقم)</label>
+          <div class="input-wrap">
+            <input type="text" id="fSayadiNumber" placeholder="۱۶ رقم — روی چک چاپ شده" inputmode="numeric" maxlength="16">
+            <button class="mic-btn" data-target="fSayadiNumber" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>مبلغ (ریال)</label>
+          <div class="input-wrap">
+            <input type="text" id="fAmount" placeholder="مثلاً ۱۵,۰۰۰,۰۰۰" inputmode="numeric">
+            <button class="mic-btn" data-target="fAmount" title="ورود صوتی — مثلاً «پانزده میلیون تومان»">🎤</button>
+          </div>
+          <div class="amount-words" id="amountWords"></div>
+          <div class="dup-warning hidden" id="amountAnomalyWarning"></div>
+        </div>
+
+        <div class="field">
+          <label>تاریخ سررسید (شمسی)</label>
+          <div class="date-grid">
+            <input type="number" id="fDay" placeholder="روز" min="1" max="31">
+            <select id="fMonth"></select>
+            <input type="number" id="fYear" placeholder="سال" min="1300" max="1500">
+            <button class="btn btn-sm" id="btnToday" title="امروز">امروز</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>نام بانک</label>
+          <div class="input-wrap">
+            <input type="text" id="fBankName" placeholder="مثلاً ملی" list="bankList">
+            <datalist id="bankList">
+              <option value="ملی"><option value="سپه"><option value="صادرات">
+              <option value="تجارت"><option value="ملت"><option value="مسکن">
+              <option value="کشاورزی"><option value="رفاه کارگران"><option value="پارسیان">
+              <option value="پاسارگاد"><option value="سامان"><option value="سینا">
+              <option value="اقتصاد نوین"><option value="شهر"><option value="دی">
+              <option value="کارآفرین"><option value="انصار"><option value="پست بانک">
+              <option value="توسعه تعاون"><option value="صنعت و معدن"><option value="گردشگری">
+              <option value="ایران زمین"><option value="آینده"><option value="خاورمیانه">
+            </datalist>
+            <button class="mic-btn" data-target="fBankName" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>شعبه</label>
+          <div class="input-wrap">
+            <input type="text" id="fBranch" placeholder="مثلاً شعبه مرکزی اردبیل" list="branchList">
+            <datalist id="branchList"></datalist>
+            <button class="mic-btn" data-target="fBranch" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>بابت</label>
+          <select id="fCategory">
+            <option value="آب">آب</option>
+            <option value="فاضلاب">فاضلاب</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>موبایل</label>
+          <div class="input-wrap">
+            <input type="tel" id="fMobile" placeholder="مثلاً 09141234567" inputmode="numeric">
+            <button class="mic-btn" data-target="fMobile" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>نام صاحب چک</label>
+          <div class="input-wrap">
+            <input type="text" id="fCheckOwnerName" placeholder="نام صادرکنندهٔ چک">
+            <button class="mic-btn" data-target="fCheckOwnerName" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>مناطق</label>
+          <div class="input-wrap">
+            <input type="text" id="fZone" placeholder="مثلاً منطقه ۲" list="zoneList">
+            <datalist id="zoneList"></datalist>
+            <button class="mic-btn" data-target="fZone" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>وضعیت</label>
+          <select id="fStatus">
+            <option value="pending">در انتظار وصول</option>
+            <option value="cleared">وصول شده</option>
+            <option value="bounced">برگشتی</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>توضیحات</label>
+          <div class="input-wrap">
+            <textarea id="fDesc" placeholder="توضیحات تکمیلی (اختیاری)"></textarea>
+            <button class="mic-btn" data-target="fDesc" style="top:4px;bottom:auto" title="ورود صوتی">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>عکس چک (فقط برای بایگانی و مرجع — خودکار خوانده نمی‌شود)</label>
+          <input type="file" id="fPhotoInput" accept="image/*" capture="environment" class="hidden">
+          <button class="btn btn-sm" id="btnAddPhoto" style="width:100%;justify-content:center;">📷 افزودن عکس چک</button>
+          <div id="photoPreviewWrap" class="hidden" style="margin-top:8px;position:relative;display:inline-block;">
+            <img id="photoPreview" style="max-width:100%;border-radius:8px;border:1px solid var(--border);display:block;">
+            <button class="btn btn-icon btn-sm btn-danger" id="btnRemovePhoto" style="position:absolute;top:4px;left:4px;">✕</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>یادداشت صوتی (به‌جای تایپ توضیحات — حداکثر ۳۰ ثانیه)</label>
+          <button class="btn btn-sm" id="btnVoiceMemo" style="width:100%;justify-content:center;">🎙 ضبط یادداشت صوتی</button>
+          <div id="voiceMemoWrap" class="hidden" style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+            <audio id="voiceMemoPlayer" controls style="flex:1;height:36px;"></audio>
+            <button class="btn btn-icon btn-sm btn-danger" id="btnRemoveVoiceMemo">✕</button>
+          </div>
+        </div>
+
+        <div class="dup-warning hidden" id="dupWarning">⚠️ این شماره چک قبلاً در این دسته ثبت شده.</div>
+
+        <div class="form-actions">
+          <button class="btn" id="btnSpeak">🔊 خواندن اطلاعات</button>
+          <button class="btn btn-primary" id="btnSave">افزودن چک</button>
+        </div>
+        <button class="btn btn-sm" id="btnClearForm" style="width:100%;margin-top:8px;justify-content:center;">پاک کردن فرم</button>
+        <div class="helper-note">
+          نکته: کلید Enter شما را به فیلد بعدی می‌برد.<br>
+          🔊 خواندن اطلاعات کاملاً آفلاین کار می‌کند.<br>
+          🎤 ورود صوتی به اینترنت نیاز دارد و در برخی مرورگرها وقتی فایل را مستقیم باز می‌کنید ممکن است اجازهٔ میکروفون داده نشود؛ اگر کار نکرد، اجازهٔ دسترسی میکروفون مرورگر را بررسی کنید. اگر خطای «زبان فارسی پشتیبانی نمی‌شود» دیدید، آخرین نسخهٔ Google Chrome را امتحان کنید.
+        </div>
+      </div>
+    </div>
+
+    <!-- table panel -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="panelTitle">لیست چک‌ها</h2>
+        <div class="batch-controls">
+          <div class="search-box">
+            <input type="text" id="searchBox" placeholder="جستجو در شماره، نام، توضیحات...">
+            <span class="ic">🔎</span>
+          </div>
+          <button class="btn btn-sm" id="btnExportBatch">📗 خروجی اکسل (این دسته)</button>
+          <button class="btn btn-sm" id="btnExportAll">📘 خروجی اکسل (همه)</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="serial">ردیف</th>
+              <th data-sort="subscriberName">مشترک</th>
+              <th data-sort="serialNumber">شماره سریال</th>
+              <th data-sort="amount">مبلغ (ریال)</th>
+              <th data-sort="date">سررسید</th>
+              <th data-sort="bankName">بانک/شعبه</th>
+              <th data-sort="category">بابت</th>
+              <th data-sort="status">وضعیت</th>
+              <th class="no-print">عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="big">🧾</div>
+          هنوز چکی در این دسته ثبت نشده.<br>از فرم سمت چپ شروع کنید.
+        </div>
+      </div>
+
+      <div class="foot-bar">
+        <div class="foot-total">جمع <span id="footCount">۰</span> چک نمایش‌داده‌شده: <b id="footTotal">۰ ریال</b></div>
+        <div class="foot-total" id="footWords" style="max-width:60%"></div>
+      </div>
+      <div class="helper-note" style="text-align:center;">💡 روی هر ردیف، با کشیدن انگشت به سمت چپ می‌توانید آن را حذف کنید.</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-bg hidden" id="modalBg">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div class="modal-bg hidden" id="scannerModal" style="z-index:600;">
+  <div class="modal" style="max-width:480px;width:100%;padding:14px;max-height:92vh;overflow:auto;">
+
+    <div id="scannerCameraView">
+      <div style="position:relative;border-radius:12px;overflow:hidden;background:#000;min-height:260px;">
+        <video id="scannerVideo" autoplay playsinline muted style="width:100%;display:block;"></video>
+        <canvas id="scannerOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+        <div id="scannerStatusBadge" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.65);color:#fff;font-size:11px;padding:4px 10px;border-radius:99px;">در حال جستجوی چک...</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn" id="btnScannerCancel" style="flex:1;justify-content:center;">انصراف</button>
+        <button class="btn btn-primary" id="btnScannerCapture" style="flex:1;justify-content:center;">📸 ثبت عکس</button>
+      </div>
+      <div class="helper-note" style="text-align:center;margin-top:8px;">🔒 تصویر چک هرگز ذخیره یا به اینترنت ارسال نمی‌شود و بلافاصله پس از استخراج اطلاعات حذف می‌گردد.</div>
+    </div>
+
+    <div id="scannerProcessingView" class="hidden" style="text-align:center;padding:24px 10px;">
+      <div style="font-size:32px;margin-bottom:10px;" id="scannerProcessingIcon">⚙️</div>
+      <div id="scannerProcessingText" style="margin-bottom:12px;">در حال پردازش تصویر...</div>
+      <div style="background:var(--bg-surface-3);border-radius:99px;height:8px;overflow:hidden;">
+        <div id="scannerProgressBar" style="background:var(--accent);height:100%;width:0%;transition:width .2s;"></div>
+      </div>
+    </div>
+
+    <div id="scannerReviewView" class="hidden">
+      <h3 style="margin-top:0;">نتایج اسکن — لطفاً بررسی کنید</h3>
+      <div class="helper-note" style="margin-bottom:10px;">🟢 اطمینان بالا &nbsp; 🟠 متوسط &nbsp; 🔴 پایین (حتماً بررسی کنید) — این نتایج فقط برای موارد چاپ‌شده روی چک است؛ مشترک/پرونده/موبایل/منطقه را خودتان وارد می‌کنید.</div>
+      <div id="scannerReviewFields"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn" id="btnScannerRetry" style="flex:1;justify-content:center;">🔄 اسکن دوباره</button>
+        <button class="btn btn-primary" id="btnScannerApply" style="flex:1;justify-content:center;">✅ تأیید و پر کردن فرم</button>
+      </div>
+    </div>
+
+    <div id="scannerErrorView" class="hidden" style="text-align:center;padding:20px 10px;">
+      <div style="font-size:32px;margin-bottom:10px;">⚠️</div>
+      <div id="scannerErrorText" style="margin-bottom:14px;color:var(--text-muted);"></div>
+      <button class="btn btn-primary" id="btnScannerErrorClose" style="width:100%;justify-content:center;">باشه</button>
+    </div>
+
+  </div>
+</div>
+<canvas id="scannerCaptureCanvas" class="hidden"></canvas>
+<canvas id="scannerProcessCanvas" class="hidden"></canvas>
+
+<script>
+/* ============================================================
+   1) JALALI CALENDAR ENGINE (verified against multiple sources)
+   ============================================================ */
+function gregorianToJDN(gy, gm, gd) {
+  const a = Math.floor((14 - gm) / 12);
+  const y = gy + 4800 - a;
+  const m = gm + 12 * a - 3;
+  return gd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+}
+function jdnToGregorian(jdn) {
+  const a = jdn + 32044;
+  const b = Math.floor((4 * a + 3) / 146097);
+  const c = a - Math.floor((146097 * b) / 4);
+  const d = Math.floor((4 * c + 3) / 1461);
+  const e = c - Math.floor((1461 * d) / 4);
+  const m = Math.floor((5 * e + 2) / 153);
+  const day = e - Math.floor((153 * m + 2) / 5) + 1;
+  const month = m + 3 - 12 * Math.floor(m / 10);
+  const year = 100 * b + d - 4800 + Math.floor(m / 10);
+  return { year, month, day };
+}
+const LEAP_REMAINDERS = new Set([1, 5, 9, 13, 17, 22, 26, 30]);
+function isLeapJalali(jy) { return LEAP_REMAINDERS.has(((jy % 33) + 33) % 33); }
+function jalaliMonthLength(jy, jm) {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  return isLeapJalali(jy) ? 30 : 29;
+}
+const EPOCH_JDN = gregorianToJDN(622, 3, 22) - 1;
+function jalaliToJDN(jy, jm, jd) {
+  let daysBeforeYear = 0;
+  if (jy >= 1) { for (let y = 1; y < jy; y++) daysBeforeYear += isLeapJalali(y) ? 366 : 365; }
+  else { for (let y = jy; y < 1; y++) daysBeforeYear -= isLeapJalali(y) ? 366 : 365; }
+  let dayOfYear = 0;
+  for (let m = 1; m < jm; m++) dayOfYear += jalaliMonthLength(jy, m);
+  dayOfYear += jd;
+  return EPOCH_JDN + daysBeforeYear + dayOfYear - 1;
+}
+function jdnToJalali(jdn) {
+  let remaining = jdn - EPOCH_JDN;
+  let y = 1;
+  if (remaining >= 0) { for (;;) { const len = isLeapJalali(y) ? 366 : 365; if (remaining < len) break; remaining -= len; y += 1; } }
+  else { for (;;) { y -= 1; const len = isLeapJalali(y) ? 366 : 365; remaining += len; if (remaining >= 0) break; } }
+  let m = 1;
+  for (;;) { const len = jalaliMonthLength(y, m); if (remaining < len) break; remaining -= len; m += 1; }
+  return { year: y, month: m, day: remaining + 1 };
+}
+function jalaliToGregorian(jy, jm, jd) { return jdnToGregorian(jalaliToJDN(jy, jm, jd)); }
+function gregorianToJalali(gy, gm, gd) { return jdnToJalali(gregorianToJDN(gy, gm, gd)); }
+const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+/* ============================================================
+   2) PERSIAN NUMBER TO WORDS
+   ============================================================ */
+const ONES = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+const TEENS = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+const TENS = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+const HUNDREDS = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+const SCALES = ['', 'هزار', 'میلیون', 'میلیارد', 'تریلیون', 'کوادریلیون'];
+function groupToWords(n) {
+  if (n === 0) return '';
+  const parts = []; const h = Math.floor(n / 100); const r = n % 100;
+  if (h > 0) parts.push(HUNDREDS[h]);
+  if (r > 0) {
+    if (r < 10) parts.push(ONES[r]);
+    else if (r < 20) parts.push(TEENS[r - 10]);
+    else { const t = Math.floor(r / 10), o = r % 10; parts.push(o === 0 ? TENS[t] : TENS[t] + ' و ' + ONES[o]); }
+  }
+  return parts.join(' و ');
+}
+function numberToPersianWords(input) {
+  let n = Math.floor(Math.abs(Number(input) || 0));
+  if (n === 0) return 'صفر';
+  const groups = []; while (n > 0) { groups.push(n % 1000); n = Math.floor(n / 1000); }
+  const parts = [];
+  for (let idx = groups.length - 1; idx >= 0; idx--) {
+    if (groups[idx] === 0) continue;
+    let gw = groupToWords(groups[idx]); if (SCALES[idx]) gw += ' ' + SCALES[idx];
+    parts.push(gw);
+  }
+  const sign = Number(input) < 0 ? 'منفی ' : '';
+  return sign + parts.join(' و ');
+}
+
+// Reverse of numberToPersianWords: turns spoken/typed Persian number WORDS (e.g.
+// "پانزده میلیون" or "دو میلیارد و سیصد هزار") into a numeric value. This was
+// missing entirely — amounts dictated as words (rather than digits) silently
+// failed to parse anywhere in the app, including in the example hint text shown
+// to the user ("مبلغ پانزده میلیون تومان").
+const PERSIAN_WORD_TO_NUM = (() => {
+  const map = {};
+  ONES.forEach((w, i) => { if (w) map[w] = i; });
+  TEENS.forEach((w, i) => { map[w] = 10 + i; });
+  TENS.forEach((w, i) => { if (w) map[w] = i * 10; });
+  HUNDREDS.forEach((w, i) => { if (w) map[w] = i * 100; });
+  map['صد'] = 100; // HUNDREDS[1] already covers this, kept explicit for clarity
+  return map;
+})();
+const PERSIAN_SCALE_VALUES = { 'هزار': 1000, 'میلیون': 1000000, 'میلیارد': 1000000000, 'تریلیون': 1000000000000 };
+function persianWordsToNumber(text) {
+  if (!text) return null;
+  // Normalize separators ("و", commas) so e.g. "پانزده میلیون و سیصد هزار" tokenizes cleanly.
+  const tokens = String(text).replace(/[،,]/g, ' ').split(/\s+/).filter(Boolean);
+  let total = 0;       // sum of completed scale-groups (e.g. the "...میلیون" already folded in)
+  let current = 0;      // value accumulated within the current group, not yet multiplied by a scale
+  let matchedAny = false;
+  for (const tok of tokens) {
+    const t = tok.replace(/^و$/, '');
+    if (!t || t === 'و') continue;
+    if (t in PERSIAN_SCALE_VALUES) {
+      const scale = PERSIAN_SCALE_VALUES[t];
+      current = (current || 1) * scale; // "میلیون" alone means 1,000,000
+      total += current;
+      current = 0;
+      matchedAny = true;
+    } else if (t in PERSIAN_WORD_TO_NUM) {
+      current += PERSIAN_WORD_TO_NUM[t];
+      matchedAny = true;
+    }
+    // unrecognized tokens (e.g. "تومان", "ریال", filler words) are silently skipped —
+    // they're handled separately by the currency-unit detection in parseAmountSegment.
+  }
+  total += current;
+  return matchedAny ? total : null;
+}
+
+/* ============================================================
+   3) MINIMAL XLSX ENGINE (CRC32 + STORE-ZIP + OOXML SpreadsheetML)
+   ============================================================ */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(bytes) { let crc = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0; }
+function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+function strToBytes(str) { return new TextEncoder().encode(str); }
+function concatBytes(arrays) { let len = 0; for (const a of arrays) len += a.length; const out = new Uint8Array(len); let off = 0; for (const a of arrays) { out.set(a, off); off += a.length; } return out; }
+function buildZip(files) {
+  const localChunks = [], centralChunks = []; let offset = 0; const dosTime = 0x00, dosDate = 0x21;
+  for (const f of files) {
+    const nameBytes = strToBytes(f.name); const data = f.data; const crc = crc32(data); const size = data.length;
+    const localHeader = concatBytes([new Uint8Array(u32(0x04034b50)), new Uint8Array(u16(20)), new Uint8Array(u16(0)), new Uint8Array(u16(0)),
+      new Uint8Array(u16(dosTime)), new Uint8Array(u16(dosDate)), new Uint8Array(u32(crc)), new Uint8Array(u32(size)), new Uint8Array(u32(size)),
+      new Uint8Array(u16(nameBytes.length)), new Uint8Array(u16(0)), nameBytes]);
+    localChunks.push(localHeader, data);
+    const centralHeader = concatBytes([new Uint8Array(u32(0x02014b50)), new Uint8Array(u16(20)), new Uint8Array(u16(20)), new Uint8Array(u16(0)), new Uint8Array(u16(0)),
+      new Uint8Array(u16(dosTime)), new Uint8Array(u16(dosDate)), new Uint8Array(u32(crc)), new Uint8Array(u32(size)), new Uint8Array(u32(size)),
+      new Uint8Array(u16(nameBytes.length)), new Uint8Array(u16(0)), new Uint8Array(u16(0)), new Uint8Array(u16(0)), new Uint8Array(u16(0)), new Uint8Array(u32(0)),
+      new Uint8Array(u32(offset)), nameBytes]);
+    centralChunks.push(centralHeader);
+    offset += localHeader.length + data.length;
+  }
+  const centralDirStart = offset; const centralDirBytes = concatBytes(centralChunks); const centralDirSize = centralDirBytes.length;
+  const eocd = concatBytes([new Uint8Array(u32(0x06054b50)), new Uint8Array(u16(0)), new Uint8Array(u16(0)), new Uint8Array(u16(files.length)),
+    new Uint8Array(u16(files.length)), new Uint8Array(u32(centralDirSize)), new Uint8Array(u32(centralDirStart)), new Uint8Array(u16(0))]);
+  return concatBytes([...localChunks, centralDirBytes, eocd]);
+}
+function xmlEscape(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])); }
+function colName(idx) { let n = idx + 1, s = ''; while (n > 0) { const rem = (n - 1) % 26; s = String.fromCharCode(65 + rem) + s; n = Math.floor((n - 1) / 26); } return s; }
+function buildXlsx({ sheetName, columns, rows, totalsRow }) {
+  const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const workbookRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xmlEscape(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font><font><b/><sz val="11"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12384F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFC9D3DB"/></left><right style="thin"><color rgb="FFC9D3DB"/></right><top style="thin"><color rgb="FFC9D3DB"/></top><bottom style="thin"><color rgb="FFC9D3DB"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  let rowsXml = ''; let headerCells = '';
+  columns.forEach((col, ci) => { const ref = colName(ci) + '1'; headerCells += `<c r="${ref}" t="inlineStr" s="1"><is><t xml:space="preserve">${xmlEscape(col.header)}</t></is></c>`; });
+  rowsXml += `<row r="1" ht="22" customHeight="1">${headerCells}</row>`;
+  rows.forEach((row, ri) => {
+    const r = ri + 2; let cells = '';
+    columns.forEach((col, ci) => {
+      const ref = colName(ci) + r; const val = row[ci];
+      if (col.type === 'number') { const num = (typeof val === 'number') ? val : (parseFloat(val) || 0); cells += `<c r="${ref}" s="2"><v>${num}</v></c>`; }
+      else { cells += `<c r="${ref}" t="inlineStr" s="0"><is><t xml:space="preserve">${xmlEscape(val == null ? '' : val)}</t></is></c>`; }
+    });
+    rowsXml += `<row r="${r}">${cells}</row>`;
+  });
+  let totalRowXml = '';
+  if (totalsRow) {
+    const r = rows.length + 2; let cells = '';
+    columns.forEach((col, ci) => {
+      const ref = colName(ci) + r; const val = totalsRow[ci];
+      if (val === undefined || val === null || val === '') cells += `<c r="${ref}" s="3"></c>`;
+      else if (col.type === 'number') cells += `<c r="${ref}" s="4"><v>${val}</v></c>`;
+      else cells += `<c r="${ref}" t="inlineStr" s="3"><is><t xml:space="preserve">${xmlEscape(val)}</t></is></c>`;
+    });
+    totalRowXml = `<row r="${r}">${cells}</row>`;
+  }
+  const lastRow = rows.length + (totalsRow ? 2 : 1); const lastCol = colName(columns.length - 1); const dimension = `A1:${lastCol}${lastRow}`;
+  const colsXml = `<cols>${columns.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.width || 14}" customWidth="1"/>`).join('')}</cols>`;
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="${dimension}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/>${colsXml}<sheetData>${rowsXml}${totalRowXml}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>`;
+  const files = [
+    { name: '[Content_Types].xml', data: strToBytes(ct) },
+    { name: '_rels/.rels', data: strToBytes(rootRels) },
+    { name: 'xl/workbook.xml', data: strToBytes(workbook) },
+    { name: 'xl/_rels/workbook.xml.rels', data: strToBytes(workbookRels) },
+    { name: 'xl/styles.xml', data: strToBytes(styles) },
+    { name: 'xl/worksheets/sheet1.xml', data: strToBytes(sheet) }
+  ];
+  return buildZip(files);
+}
+async function downloadXlsx(bytes, filename) {
+  const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  try {
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: filename });
+      return;
+    }
+  } catch (e) { /* fall through to download */ }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+
+/* ============================================================
+   4) APP STATE & STORAGE
+   ============================================================ */
+const STORAGE_KEY = 'cheknegar_abfa_v1';
+const PIN_KEY = 'cheknegar_pin_hash';
+const UNLOCK_SESSION_KEY = 'cheknegar_unlocked';
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function getPinHash() { return localStorage.getItem(PIN_KEY); }
+function isUnlockedThisSession() { return sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1'; }
+async function trySetPin() {
+  openModal('تنظیم رمز برنامه', `
+    <input type="password" id="newPin1" inputmode="numeric" placeholder="رمز جدید (حداقل ۴ رقم)" style="width:100%;margin-bottom:8px;background:var(--bg-surface-3);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:9px;">
+    <input type="password" id="newPin2" inputmode="numeric" placeholder="تکرار رمز" style="width:100%;background:var(--bg-surface-3);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:9px;">
+  `, [
+    {label:'انصراف', cls:'btn'},
+    {label:'ثبت رمز', cls:'btn btn-primary', action: async () => {
+      const p1 = document.getElementById('newPin1').value, p2 = document.getElementById('newPin2').value;
+      if (p1.length < 4) { toast('رمز باید حداقل ۴ رقم باشد', true); return; }
+      if (p1 !== p2) { toast('رمزها یکسان نیستند', true); return; }
+      localStorage.setItem(PIN_KEY, await sha256(p1));
+      sessionStorage.setItem(UNLOCK_SESSION_KEY, '1');
+      toast('رمز برنامه فعال شد 🔒');
+    }}
+  ]);
+}
+function removePin() {
+  openModal('حذف رمز برنامه', 'آیا قفل برنامه حذف شود؟', [
+    {label:'انصراف', cls:'btn'},
+    {label:'حذف رمز', cls:'btn btn-danger', action: () => { localStorage.removeItem(PIN_KEY); toast('رمز برنامه حذف شد'); }}
+  ]);
+}
+document.getElementById('btnPinSettings').addEventListener('click', () => {
+  if (getPinHash()) removePin(); else trySetPin();
+});
+async function initLockScreen() {
+  if (!getPinHash() || isUnlockedThisSession()) return;
+  document.getElementById('lockScreen').classList.remove('hidden');
+  document.getElementById('lockPinInput').focus();
+  async function attemptUnlock() {
+    const val = document.getElementById('lockPinInput').value;
+    const hash = await sha256(val);
+    if (hash === getPinHash()) {
+      sessionStorage.setItem(UNLOCK_SESSION_KEY, '1');
+      document.getElementById('lockScreen').classList.add('hidden');
+    } else {
+      document.getElementById('lockError').textContent = 'رمز اشتباه است';
+      document.getElementById('lockPinInput').value = '';
+    }
+  }
+  document.getElementById('btnUnlock').onclick = attemptUnlock;
+  document.getElementById('lockPinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptUnlock(); });
+}
+initLockScreen();
+let state = loadState();
+function defaultState() {
+  const today = new Date();
+  const j = gregorianToJalali(today.getFullYear(), today.getMonth() + 1, today.getDate());
+  const batchId = 'b_' + Date.now();
+  return {
+    batches: [{ id: batchId, name: `${JALALI_MONTHS[j.month-1]} ${j.year}`, createdAt: Date.now() }],
+    activeBatch: batchId,
+    checks: []
+  };
+}
+function migrateCheckFields(c) {
+  if (c.serialNumber === undefined) c.serialNumber = c.checkNumber || '';
+  if (c.bankName === undefined) c.bankName = c.bank || '';
+  if (c.branch === undefined) c.branch = '';
+  if (c.checkOwnerName === undefined) c.checkOwnerName = c.payee || '';
+  if (c.subscriberName === undefined) c.subscriberName = '';
+  if (c.fileNumber === undefined) c.fileNumber = '';
+  if (c.category === undefined) c.category = 'آب';
+  if (c.mobile === undefined) c.mobile = '';
+  if (c.zone === undefined) c.zone = '';
+  if (c.sayadiNumber === undefined) c.sayadiNumber = '';
+  return c;
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    if (!parsed.batches || !parsed.batches.length) return defaultState();
+    if (Array.isArray(parsed.checks)) parsed.checks = parsed.checks.map(migrateCheckFields);
+    return parsed;
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('فضای ذخیره‌سازی مرورگر پر شده (معمولاً به‌خاطر تعداد زیاد عکس‌ها). آخرین مورد ممکن است ذخیره نشده باشد — پشتیبان‌گیری و کم‌کردن عکس‌های قدیمی توصیه می‌شود.', true);
+  }
+}
+
+let editingId = null;
+let sortKey = 'date';
+let sortDir = -1;
+
+/* ============================================================
+   5) UI HELPERS
+   ============================================================ */
+function toast(msg, isErr) {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+function persianDigits(s) {
+  const map = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  return String(s).replace(/[0-9]/g, d => map[d]);
+}
+function statusLabel(s) { return s === 'cleared' ? 'وصول شده' : s === 'bounced' ? 'برگشتی' : 'در انتظار'; }
+function statusBadgeClass(s) { return s === 'cleared' ? 'badge-cleared' : s === 'bounced' ? 'badge-bounced' : 'badge-pending'; }
+
+function populateMonthSelect() {
+  const sel = document.getElementById('fMonth');
+  sel.innerHTML = JALALI_MONTHS.map((m, i) => `<option value="${i+1}">${m}</option>`).join('');
+}
+function populateBatchSelect() {
+  const sel = document.getElementById('batchSelect');
+  sel.innerHTML = state.batches.map(b => `<option value="${b.id}">${xmlEscapeHtml(b.name)}</option>`).join('');
+  sel.value = state.activeBatch;
+}
+function xmlEscapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function setTodayDate() {
+  const today = new Date();
+  const j = gregorianToJalali(today.getFullYear(), today.getMonth() + 1, today.getDate());
+  document.getElementById('fDay').value = j.day;
+  document.getElementById('fMonth').value = j.month;
+  document.getElementById('fYear').value = j.year;
+}
+
+function getActiveBatchChecks() {
+  return state.checks.filter(c => c.batchId === state.activeBatch);
+}
+function getFilteredSortedChecks() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  let list = getActiveBatchChecks();
+  if (q) {
+    list = list.filter(c =>
+      (c.serialNumber||'').toLowerCase().includes(q) ||
+      (c.sayadiNumber||'').toLowerCase().includes(q) ||
+      (c.subscriberName||'').toLowerCase().includes(q) ||
+      (c.checkOwnerName||'').toLowerCase().includes(q) ||
+      (c.fileNumber||'').toLowerCase().includes(q) ||
+      (c.mobile||'').toLowerCase().includes(q) ||
+      (c.zone||'').toLowerCase().includes(q) ||
+      (c.bankName||'').toLowerCase().includes(q) ||
+      (c.branch||'').toLowerCase().includes(q) ||
+      (c.desc||'').toLowerCase().includes(q)
+    );
+  }
+  list = list.slice().sort((a,b) => {
+    let av, bv;
+    switch(sortKey){
+      case 'amount': av=a.amount; bv=b.amount; break;
+      case 'serialNumber': av=a.serialNumber||''; bv=b.serialNumber||''; break;
+      case 'subscriberName': av=a.subscriberName||''; bv=b.subscriberName||''; break;
+      case 'bankName': av=a.bankName||''; bv=b.bankName||''; break;
+      case 'category': av=a.category||''; bv=b.category||''; break;
+      case 'status': av=a.status; bv=b.status; break;
+      case 'serial': av=a.createdAt; bv=b.createdAt; break;
+      default: av=a.jdn; bv=b.jdn;
+    }
+    if (av < bv) return -1*sortDir;
+    if (av > bv) return 1*sortDir;
+    return 0;
+  });
+  return list;
+}
+
+/* ============================================================
+   6) RENDER
+   ============================================================ */
+function attachSwipeHandlers() {
+  document.querySelectorAll('#tbody tr').forEach(tr => {
+    let startX = 0, startY = 0, currentX = 0, dragging = false, horizontal = false;
+    tr.addEventListener('touchstart', (e) => {
+      const t = e.touches[0]; startX = t.clientX; startY = t.clientY; currentX = 0; dragging = true; horizontal = false;
+      tr.style.transition = 'none';
+    }, { passive: true });
+    tr.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX, dy = t.clientY - startY;
+      if (!horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) horizontal = true;
+      if (!horizontal) return;
+      currentX = Math.min(0, dx);
+      tr.style.transform = `translateX(${currentX}px)`;
+      const ratio = Math.min(1, Math.abs(currentX) / 90);
+      tr.style.backgroundColor = `rgba(239,69,101,${ratio * 0.3})`;
+    }, { passive: true });
+    tr.addEventListener('touchend', () => {
+      dragging = false;
+      tr.style.transition = 'transform 0.2s ease, background-color 0.2s ease';
+      const shouldDelete = horizontal && currentX < -60;
+      tr.style.transform = 'translateX(0)';
+      tr.style.backgroundColor = '';
+      if (shouldDelete) deleteCheck(tr.dataset.id);
+    });
+  });
+}
+
+function populateHistoryDatalists() {
+  const branches = [...new Set(state.checks.map(c => c.branch).filter(Boolean))];
+  const zones = [...new Set(state.checks.map(c => c.zone).filter(Boolean))];
+  document.getElementById('branchList').innerHTML = branches.map(b => `<option value="${xmlEscapeHtml(b)}">`).join('');
+  document.getElementById('zoneList').innerHTML = zones.map(z => `<option value="${xmlEscapeHtml(z)}">`).join('');
+}
+
+function render() {
+  populateBatchSelect();
+  const activeBatchObj = state.batches.find(b=>b.id===state.activeBatch);
+  document.getElementById('panelTitle').textContent = activeBatchObj ? `لیست چک‌ها — ${activeBatchObj.name}` : 'لیست چک‌ها';
+
+  const list = getFilteredSortedChecks();
+  const tbody = document.getElementById('tbody');
+  const emptyState = document.getElementById('emptyState');
+
+  if (list.length === 0) {
+    tbody.innerHTML = '';
+    emptyState.classList.remove('hidden');
+  } else {
+    emptyState.classList.add('hidden');
+    tbody.innerHTML = list.map((c, idx) => `
+      <tr data-id="${c.id}">
+        <td>${persianDigits(idx+1)}</td>
+        <td>${xmlEscapeHtml(c.subscriberName||'—')}</td>
+        <td>${xmlEscapeHtml(c.serialNumber||'—')}</td>
+        <td class="amount-cell">${persianDigits(fmtNum(c.amount))}</td>
+        <td>${persianDigits(c.jy)}/${persianDigits(String(c.jm).padStart(2,'0'))}/${persianDigits(String(c.jd).padStart(2,'0'))}</td>
+        <td>${xmlEscapeHtml([c.bankName,c.branch].filter(Boolean).join(' - ')||'—')}</td>
+        <td>${xmlEscapeHtml(c.category||'—')}</td>
+        <td><span class="badge ${statusBadgeClass(c.status)}">${statusLabel(c.status)}</span></td>
+        <td class="no-print">
+          <div class="row-actions">
+            ${c.photo ? `<button class="btn btn-icon btn-sm" data-act="photo" title="مشاهده عکس">📷</button>` : ''}
+            ${c.voiceNote ? `<button class="btn btn-icon btn-sm" data-act="voicememo" title="پخش یادداشت صوتی">🎙</button>` : ''}
+            <button class="btn btn-icon btn-sm" data-act="speak" title="خواندن">🔊</button>
+            <button class="btn btn-icon btn-sm" data-act="edit" title="ویرایش">✏️</button>
+            <button class="btn btn-icon btn-sm btn-danger" data-act="del" title="حذف">🗑</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+    attachSwipeHandlers();
+  }
+
+  const total = list.reduce((s,c)=>s+Number(c.amount||0),0);
+  document.getElementById('footCount').textContent = persianDigits(list.length);
+  document.getElementById('footTotal').textContent = persianDigits(fmtNum(total)) + ' ریال';
+  document.getElementById('footWords').textContent = total>0 ? (numberToPersianWords(total) + ' ریال') : '';
+
+  // stats (active batch, unfiltered)
+  const allBatch = getActiveBatchChecks();
+  document.getElementById('statCount').textContent = persianDigits(allBatch.length);
+  document.getElementById('statTotal').textContent = persianDigits(fmtNum(allBatch.reduce((s,c)=>s+Number(c.amount||0),0)));
+  document.getElementById('statPending').textContent = persianDigits(allBatch.filter(c=>c.status==='pending').length);
+  const today = new Date(); const jt = gregorianToJalali(today.getFullYear(), today.getMonth()+1, today.getDate());
+  const todayCount = allBatch.filter(c=>c.jy===jt.year && c.jm===jt.month && c.jd===jt.day).length;
+  document.getElementById('statToday').textContent = persianDigits(todayCount);
+
+  checkDuplicate();
+  populateHistoryDatalists();
+}
+
+/* ============================================================
+   7) FORM <-> DATA
+   ============================================================ */
+/* ============================================================
+   6b) PHOTO ATTACHMENT (archival only — not auto-read)
+   ============================================================ */
+let currentPhoto = null;
+function resizeImage(file, maxDim) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const reader = new FileReader();
+    reader.onload = () => {
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+          else { width = Math.round(width * maxDim / height); height = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.7));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function setPhotoPreview(dataUrl) {
+  currentPhoto = dataUrl;
+  const wrap = document.getElementById('photoPreviewWrap');
+  if (dataUrl) { document.getElementById('photoPreview').src = dataUrl; wrap.classList.remove('hidden'); }
+  else { wrap.classList.add('hidden'); }
+}
+document.getElementById('btnAddPhoto').addEventListener('click', () => document.getElementById('fPhotoInput').click());
+document.getElementById('fPhotoInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const resized = await resizeImage(file, 900);
+    setPhotoPreview(resized);
+    toast('عکس چک پیوست شد (فقط بایگانی — اطلاعات را باید خودتان وارد کنید)');
+  } catch (err) { toast('بارگذاری عکس ناموفق بود', true); }
+  e.target.value = '';
+});
+document.getElementById('btnRemovePhoto').addEventListener('click', () => setPhotoPreview(null));
+function viewPhoto(dataUrl) {
+  openModal('عکس چک', `<img src="${dataUrl}" style="max-width:100%;border-radius:8px;">`, [{label:'بستن', cls:'btn'}]);
+}
+
+/* ============================================================
+   6c) VOICE MEMO (raw audio recording, archival — not transcribed)
+   ============================================================ */
+let currentVoiceMemo = null;
+let memoRecorder = null;
+let memoTimeoutHandle = null;
+function setVoiceMemoPreview(dataUrl) {
+  currentVoiceMemo = dataUrl;
+  const wrap = document.getElementById('voiceMemoWrap');
+  if (dataUrl) { document.getElementById('voiceMemoPlayer').src = dataUrl; wrap.classList.remove('hidden'); }
+  else { wrap.classList.add('hidden'); document.getElementById('voiceMemoPlayer').src = ''; }
+}
+document.getElementById('btnRemoveVoiceMemo').addEventListener('click', () => setVoiceMemoPreview(null));
+document.getElementById('btnVoiceMemo').addEventListener('click', async () => {
+  const btn = document.getElementById('btnVoiceMemo');
+  if (memoRecorder && memoRecorder.state === 'recording') { memoRecorder.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('این مرورگر امکان ضبط صدا را ندارد', true); return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    memoRecorder = new MediaRecorder(stream);
+    const chunks = [];
+    memoRecorder.ondataavailable = (e) => chunks.push(e.data);
+    memoRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      clearTimeout(memoTimeoutHandle);
+      btn.textContent = '🎙 ضبط یادداشت صوتی';
+      btn.classList.remove('btn-danger');
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      const reader = new FileReader();
+      reader.onload = () => { setVoiceMemoPreview(reader.result); toast('یادداشت صوتی ضبط شد ✅'); };
+      reader.readAsDataURL(blob);
+    };
+    memoRecorder.start();
+    btn.textContent = '⏹ توقف ضبط (در حال ضبط...)';
+    btn.classList.add('btn-danger');
+    memoTimeoutHandle = setTimeout(() => { if (memoRecorder.state === 'recording') memoRecorder.stop(); }, 30000);
+  } catch (e) {
+    toast('دسترسی به میکروفون ممکن نشد. اجازهٔ میکروفون مرورگر را بررسی کنید.', true);
+  }
+});
+
+function clearForm() {
+  editingId = null;
+  document.getElementById('fSubscriberName').value = '';
+  document.getElementById('fFileNumber').value = '';
+  document.getElementById('fSerialNumber').value = '';
+  document.getElementById('fSayadiNumber').value = '';
+  document.getElementById('fAmount').value = '';
+  document.getElementById('fBankName').value = '';
+  document.getElementById('fBranch').value = '';
+  document.getElementById('fCategory').value = 'آب';
+  document.getElementById('fMobile').value = '';
+  document.getElementById('fCheckOwnerName').value = '';
+  document.getElementById('fZone').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fStatus').value = 'pending';
+  document.getElementById('amountWords').textContent = '';
+  document.getElementById('formSerialBadge').textContent = 'چک جدید';
+  document.getElementById('btnSave').textContent = 'افزودن چک';
+  setTodayDate();
+  document.getElementById('dupWarning').classList.add('hidden');
+  checkAmountAnomaly_resetOnClear();
+  setPhotoPreview(null);
+  setVoiceMemoPreview(null);
+  document.getElementById('fSubscriberName').focus();
+}
+
+function readAmount() {
+  const raw = document.getElementById('fAmount').value.replace(/[^۰-۹0-9]/g,'');
+  const normalized = raw.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  return parseInt(normalized || '0', 10);
+}
+
+function checkAmountAnomaly(amount) {
+  const warnEl = document.getElementById('amountAnomalyWarning');
+  const history = state.checks.map(c => Number(c.amount||0)).filter(n => n > 0);
+  if (!amount || history.length < 3) { warnEl.classList.add('hidden'); return; }
+  const sorted = history.slice().sort((a,b)=>a-b);
+  const median = sorted[Math.floor(sorted.length/2)];
+  if (median <= 0) { warnEl.classList.add('hidden'); return; }
+  const ratio = amount / median;
+  if (ratio >= 8) {
+    warnEl.textContent = `⚠️ این مبلغ حدود ${Math.round(ratio)} برابر چک‌های معمول شماست (میانه: ${fmtNum(median)} ریال). یک صفر اضافه تایپ نکرده‌اید؟`;
+    warnEl.classList.remove('hidden');
+  } else if (ratio <= 1/8) {
+    warnEl.textContent = `⚠️ این مبلغ خیلی کمتر از چک‌های معمول شماست (میانه: ${fmtNum(median)} ریال). یک صفر کم ننوشته‌اید؟`;
+    warnEl.classList.remove('hidden');
+  } else {
+    warnEl.classList.add('hidden');
+  }
+}
+
+function checkAmountAnomaly_resetOnClear() { document.getElementById('amountAnomalyWarning').classList.add('hidden'); }
+
+function checkDuplicate() {
+  const num = document.getElementById('fSerialNumber').value.trim();
+  const sayadi = toLatinDigits(document.getElementById('fSayadiNumber').value.trim());
+  const warn = document.getElementById('dupWarning');
+  if (!num && !sayadi) { warn.classList.add('hidden'); return; }
+  const dupBySerial = num ? getActiveBatchChecks().some(c => c.serialNumber === num && c.id !== editingId) : false;
+  const dupBySayadi = sayadi && sayadi.length === 16
+    ? state.checks.some(c => c.sayadiNumber === sayadi && c.id !== editingId)
+    : false;
+  if (dupBySerial && dupBySayadi) warn.textContent = '⚠️ هم شماره چک و هم شماره صیادی قبلاً ثبت شده‌اند.';
+  else if (dupBySayadi) warn.textContent = '⚠️ این شماره صیادی قبلاً (در یکی از دسته‌ها) ثبت شده — احتمال ثبت تکراری همین چک است.';
+  else if (dupBySerial) warn.textContent = '⚠️ این شماره چک قبلاً در این دسته ثبت شده.';
+  warn.classList.toggle('hidden', !(dupBySerial || dupBySayadi));
+}
+
+function saveCheck() {
+  const subscriberName = document.getElementById('fSubscriberName').value.trim();
+  const fileNumber = document.getElementById('fFileNumber').value.trim();
+  const serialNumber = document.getElementById('fSerialNumber').value.trim();
+  const sayadiNumber = toLatinDigits(document.getElementById('fSayadiNumber').value.trim());
+  const day = parseInt(document.getElementById('fDay').value, 10);
+  const month = parseInt(document.getElementById('fMonth').value, 10);
+  const year = parseInt(document.getElementById('fYear').value, 10);
+  const amount = readAmount();
+  const bankName = document.getElementById('fBankName').value.trim();
+  const branch = document.getElementById('fBranch').value.trim();
+  const category = document.getElementById('fCategory').value;
+  const mobile = toLatinDigits(document.getElementById('fMobile').value.trim());
+  const checkOwnerName = document.getElementById('fCheckOwnerName').value.trim();
+  const zone = document.getElementById('fZone').value.trim();
+  const status = document.getElementById('fStatus').value;
+  const desc = document.getElementById('fDesc').value.trim();
+
+  if (!serialNumber) { toast('شماره سریال را وارد کنید', true); document.getElementById('fSerialNumber').focus(); return; }
+  if (sayadiNumber && sayadiNumber.length !== 16) { toast('شماره صیادی باید دقیقاً ۱۶ رقم باشد', true); document.getElementById('fSayadiNumber').focus(); return; }
+  if (!day || !month || !year) { toast('تاریخ سررسید را کامل وارد کنید', true); return; }
+  if (month < 1 || month > 12) { toast('ماه واردشده معتبر نیست', true); return; }
+  if (day < 1 || day > jalaliMonthLength(year, month)) {
+    toast(`روز واردشده معتبر نیست (${JALALI_MONTHS[month-1]} ${year} حداکثر ${jalaliMonthLength(year,month)} روز دارد)`, true);
+    return;
+  }
+  if (!amount) { toast('مبلغ چک را وارد کنید', true); document.getElementById('fAmount').focus(); return; }
+
+  let jdn = jalaliToJDN(year, month, day);
+
+  const data = {
+    id: editingId || ('c_' + Date.now() + '_' + Math.random().toString(36).slice(2,7)),
+    batchId: state.activeBatch,
+    subscriberName, fileNumber, serialNumber, sayadiNumber, jy: year, jm: month, jd: day, jdn,
+    amount, bankName, branch, category, mobile, checkOwnerName, zone,
+    status, desc, photo: currentPhoto, voiceNote: currentVoiceMemo,
+    createdAt: editingId ? (state.checks.find(c=>c.id===editingId)||{}).createdAt || Date.now() : Date.now()
+  };
+
+  if (editingId) {
+    const i = state.checks.findIndex(c => c.id === editingId);
+    if (i>=0) state.checks[i] = data;
+    toast('چک ویرایش شد');
+  } else {
+    state.checks.push(data);
+    toast('چک با موفقیت ثبت شد ✅');
+  }
+  saveState();
+  clearForm();
+  render();
+}
+
+function editCheck(id) {
+  const c = state.checks.find(x => x.id === id);
+  if (!c) return;
+  editingId = id;
+  document.getElementById('fSubscriberName').value = c.subscriberName || '';
+  document.getElementById('fFileNumber').value = c.fileNumber || '';
+  document.getElementById('fSerialNumber').value = c.serialNumber;
+  document.getElementById('fSayadiNumber').value = c.sayadiNumber || '';
+  document.getElementById('fDay').value = c.jd;
+  document.getElementById('fMonth').value = c.jm;
+  document.getElementById('fYear').value = c.jy;
+  document.getElementById('fAmount').value = fmtNum(c.amount);
+  document.getElementById('amountWords').textContent = numberToPersianWords(c.amount) + ' ریال';
+  document.getElementById('fBankName').value = c.bankName || '';
+  document.getElementById('fBranch').value = c.branch || '';
+  document.getElementById('fCategory').value = c.category || 'آب';
+  document.getElementById('fMobile').value = c.mobile || '';
+  document.getElementById('fCheckOwnerName').value = c.checkOwnerName || '';
+  document.getElementById('fZone').value = c.zone || '';
+  document.getElementById('fStatus').value = c.status;
+  document.getElementById('fDesc').value = c.desc || '';
+  setPhotoPreview(c.photo || null);
+  setVoiceMemoPreview(c.voiceNote || null);
+  document.getElementById('formSerialBadge').textContent = 'در حال ویرایش چک #' + c.serialNumber;
+  document.getElementById('btnSave').textContent = 'ذخیره ویرایش';
+  window.scrollTo({top:0, behavior:'smooth'});
+  checkDuplicate();
+}
+
+function deleteCheck(id) {
+  openModal('حذف چک', 'آیا از حذف این چک مطمئن هستید؟ این عملیات قابل بازگشت نیست.', [
+    {label:'انصراف', cls:'btn'},
+    {label:'حذف', cls:'btn btn-danger', action: () => {
+      state.checks = state.checks.filter(c => c.id !== id);
+      saveState(); render(); toast('چک حذف شد');
+    }}
+  ]);
+}
+
+/* ============================================================
+   8) MODAL
+   ============================================================ */
+function openModal(title, bodyHtml, actions) {
+  const bg = document.getElementById('modalBg');
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<h3>${title}</h3><div>${bodyHtml}</div><div class="modal-actions"></div>`;
+  const actWrap = box.querySelector('.modal-actions');
+  actions.forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = a.cls; btn.textContent = a.label;
+    btn.onclick = () => { bg.classList.add('hidden'); if (a.action) a.action(); };
+    actWrap.appendChild(btn);
+  });
+  bg.classList.remove('hidden');
+}
+document.getElementById('modalBg').addEventListener('click', (e)=>{ if(e.target.id==='modalBg') e.target.classList.add('hidden'); });
+
+/* ============================================================
+   9) BATCHES
+   ============================================================ */
+function newBatch() {
+  openModal('دسته جدید', `<input type="text" id="newBatchName" placeholder="مثلاً تیر ۱۴۰۵ یا شعبه مرکزی" style="width:100%;background:var(--bg-surface-3);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:9px;">`, [
+    {label:'انصراف', cls:'btn'},
+    {label:'ایجاد', cls:'btn btn-primary', action: () => {
+      const name = document.getElementById('newBatchName').value.trim();
+      if (!name) return;
+      const id = 'b_' + Date.now();
+      state.batches.push({id, name, createdAt: Date.now()});
+      state.activeBatch = id;
+      saveState(); render();
+      toast('دسته «' + name + '» ایجاد شد');
+    }}
+  ]);
+  setTimeout(()=>{ const el = document.getElementById('newBatchName'); if(el) el.focus(); }, 50);
+}
+
+/* ============================================================
+   10) EXCEL EXPORT
+   ============================================================ */
+/* ============================================================
+   10b) MONTHLY TREND CHART (vanilla canvas, all batches combined)
+   ============================================================ */
+function showTrendChart() {
+  if (!state.checks.length) { toast('هنوز چکی ثبت نشده', true); return; }
+  const byMonth = {};
+  state.checks.forEach(c => {
+    const key = c.jy + '-' + String(c.jm).padStart(2,'0');
+    byMonth[key] = (byMonth[key] || 0) + Number(c.amount || 0);
+  });
+  const keys = Object.keys(byMonth).sort().slice(-12);
+  const values = keys.map(k => byMonth[k]);
+  const labels = keys.map(k => {
+    const [y, m] = k.split('-');
+    return JALALI_MONTHS[parseInt(m,10)-1].slice(0,4) + ' ' + y.slice(2);
+  });
+
+  openModal('📊 نمودار روند ماهانه مبلغ چک‌ها', `<canvas id="trendCanvas" width="640" height="320" style="width:100%;background:var(--bg-surface-3);border-radius:10px;"></canvas>`, [{label:'بستن', cls:'btn'}]);
+  setTimeout(() => drawTrendChart(labels, values), 50);
+}
+function drawTrendChart(labels, values) {
+  const canvas = document.getElementById('trendCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, padL = 50, padB = 50, padT = 20, padR = 16;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = Math.max(...values, 1);
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = '#25303d'; ctx.lineWidth = 1;
+  for (let i=0;i<=4;i++) {
+    const y = padT + chartH - (chartH*i/4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke();
+    ctx.fillStyle = '#8a99a8'; ctx.font = '11px Tahoma'; ctx.textAlign = 'right';
+    ctx.fillText(fmtNum(Math.round(maxVal*i/4)), padL-6, y+4);
+  }
+  const barW = chartW / values.length * 0.6;
+  const gap = chartW / values.length;
+  values.forEach((v, i) => {
+    const x = padL + i*gap + (gap-barW)/2;
+    const h = (v/maxVal) * chartH;
+    const y = padT + chartH - h;
+    const grad = ctx.createLinearGradient(0,y,0,y+h);
+    grad.addColorStop(0, '#22d3c8'); grad.addColorStop(1, '#1a9d95');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, barW, h);
+    ctx.fillStyle = '#e8edf2'; ctx.font = '10px Tahoma'; ctx.textAlign = 'center';
+    ctx.fillText(labels[i], x+barW/2, H-padB+16);
+  });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8a99a8'; ctx.font = '11px Tahoma';
+  ctx.fillText('مبلغ به ریال — ۱۲ ماه اخیر', W/2, 14);
+}
+document.getElementById('btnTrendChart').addEventListener('click', showTrendChart);
+
+function exportToExcel(checks, label) {
+  if (!checks.length) { toast('چکی برای خروجی وجود ندارد', true); return; }
+  const columns = [
+    {header:'ردیف', type:'number', width:6},
+    {header:'نام و نام خانوادگی مشترک', type:'text', width:24},
+    {header:'پرونده', type:'text', width:12},
+    {header:'شماره سریال', type:'text', width:14},
+    {header:'شماره صیادی', type:'text', width:18},
+    {header:'مبلغ', type:'number', width:16},
+    {header:'تاریخ سررسید', type:'text', width:13},
+    {header:'نام بانک', type:'text', width:14},
+    {header:'شعبه', type:'text', width:16},
+    {header:'بابت', type:'text', width:10},
+    {header:'موبایل', type:'text', width:14},
+    {header:'نام صاحب چک', type:'text', width:20},
+    {header:'مناطق', type:'text', width:12},
+    {header:'مبلغ به حروف', type:'text', width:38},
+    {header:'وضعیت', type:'text', width:12},
+    {header:'توضیحات', type:'text', width:22},
+  ];
+  const sorted = checks.slice().sort((a,b)=>a.jdn-b.jdn);
+  const rows = sorted.map((c, i) => [
+    i+1,
+    c.subscriberName||'', c.fileNumber||'', c.serialNumber||'', c.sayadiNumber||'', c.amount,
+    `${c.jy}/${String(c.jm).padStart(2,'0')}/${String(c.jd).padStart(2,'0')}`,
+    c.bankName||'', c.branch||'', c.category||'', c.mobile||'', c.checkOwnerName||'', c.zone||'',
+    numberToPersianWords(c.amount) + ' ریال',
+    statusLabel(c.status), c.desc||''
+  ]);
+  const total = sorted.reduce((s,c)=>s+Number(c.amount||0),0);
+  const totalsRow = ['','','','','جمع کل:', total, '','','','','','', numberToPersianWords(total) + ' ریال', '', '', ''];
+
+  // Reverse physical column order: many spreadsheet apps ignore the sheet-level
+  // RTL flag, so we lay the data out so plain left-to-right rendering already
+  // puts "ردیف" on the right and reads correctly in Persian order in ANY app.
+  const columnsRtl = columns.slice().reverse();
+  const rowsRtl = rows.map(r => r.slice().reverse());
+  const totalsRowRtl = totalsRow.slice().reverse();
+
+  const bytes = buildXlsx({ sheetName: 'چک ها', columns: columnsRtl, rows: rowsRtl, totalsRow: totalsRowRtl });
+  const today = new Date(); const j = gregorianToJalali(today.getFullYear(), today.getMonth()+1, today.getDate());
+  const dateStr = `${j.year}-${String(j.month).padStart(2,'0')}-${String(j.day).padStart(2,'0')}`;
+  const safeLabel = (label||'چکها').replace(/[\\/:*?"<>|]/g,'-');
+  downloadXlsx(bytes, `چک‌های-آبفا-اردبیل-${safeLabel}-${dateStr}.xlsx`);
+  toast('فایل اکسل ساخته شد ✅');
+}
+
+/* ============================================================
+   11) VOICE: SPEECH RECOGNITION (dictation) + SYNTHESIS (read back)
+   ============================================================ */
+const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
+const speechSupported = !!SpeechRecognitionImpl;
+let recognizer = null;
+let micTimeoutHandle = null;
+let micSilenceHandle = null;
+
+function initRecognizer() {
+  if (!speechSupported) return null;
+  const r = new SpeechRecognitionImpl();
+  r.lang = 'fa-IR';
+  // interimResults+continuous give us the raw stream of partial transcripts as the
+  // person speaks, instead of relying on the browser's own (unpredictable on mobile
+  // Chrome — sometimes cuts mid-sentence, sometimes lags a few seconds) built-in
+  // decision about when speech has "ended". We now own that decision below: we keep
+  // extending a short silence window every time fresh speech comes in, so a person
+  // mid-sentence is never cut off just because they paused for half a second, but
+  // the field finalizes almost immediately once they actually stop talking.
+  r.interimResults = true;
+  r.continuous = true;
+  r.maxAlternatives = 1;
+  return r;
+}
+
+function stopListeningUI(btn) {
+  if (micTimeoutHandle) { clearTimeout(micTimeoutHandle); micTimeoutHandle = null; }
+  if (micSilenceHandle) { clearTimeout(micSilenceHandle); micSilenceHandle = null; }
+  if (btn) btn.classList.remove('listening');
+}
+
+// Joins consecutive spoken number-groups in the order they were said, with NO
+// separators — "صد و چهل و پنج" + "پنج" + "نود و دو" spoken as one continuous
+// dictation becomes "۱۴۵۵۹۲", matching how a person reads a check number aloud
+// in chunks. Each whitespace/comma-separated run of digits-or-number-words is
+// converted independently and concatenated, left-to-right in spoken order.
+function concatenateSpokenDigits(text) {
+  const normalized = String(text || '').replace(/[،,]/g, ' ');
+  // Split into chunks at "و" ONLY when "و" sits between two number words (i.e. is
+  // being used as part of a single multi-word number like "صد و بیست"), vs when it
+  // separates two distinct spoken groups. Since callers of this function are short
+  // numeric fields (not prose), the simplest reliable rule is: try the WHOLE text as
+  // one Persian-words number first (handles "صد و بیست و سه"); if that fails to
+  // consume everything meaningfully, fall back to per-token digit extraction.
+  const rawDigits = (toLatinDigits(normalized).match(/\d+/g) || []);
+  if (rawDigits.length) return rawDigits.join('');
+  const asWordNumber = persianWordsToNumber(normalized);
+  if (asWordNumber !== null && asWordNumber !== undefined) return String(asWordNumber);
+  return '';
+}
+
+function startDictation(targetId, btn, _retryCount) {
+  if (!speechSupported) { toast('مرورگر شما از ورود صوتی پشتیبانی نمی‌کند', true); return; }
+  if (recognizer) { try{recognizer.stop();}catch(e){} }
+  recognizer = initRecognizer();
+  btn.classList.add('listening');
+  toast('در حال شنیدن... صحبت کنید 🎤');
+
+  let gotResult = false;
+  let retryCount = _retryCount || 0;
+  let finalTranscript = '';   // accumulates each finalized chunk as continuous mode reports them
+  let interimTranscript = ''; // the in-progress chunk, replaced on every onresult tick
+  const CONCAT_DIGIT_TARGETS = new Set(['fSerialNumber', 'fSayadiNumber', 'fMobile', 'fFileNumber']);
+  const AMOUNT_TARGETS = new Set(['fAmount']);
+
+  function commitToField(text) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    if (AMOUNT_TARGETS.has(targetId)) {
+      const amt = parseAmountSegment(text, text);
+      if (amt) {
+        el.value = amt.toLocaleString('en-US');
+        const wordsEl = document.getElementById('amountWords');
+        if (wordsEl) wordsEl.textContent = numberToPersianWords(amt) + ' ریال';
+        el.dispatchEvent(new Event('input'));
+      } else {
+        toast('مبلغی در گفتار شما تشخیص داده نشد', true);
+      }
+    } else if (CONCAT_DIGIT_TARGETS.has(targetId)) {
+      // User explicitly asked: numbers spoken in separate chunks ("145" then "5" then
+      // "92") should be concatenated as typed — "145592" — not summed or spaced out.
+      const joined = concatenateSpokenDigits(text);
+      if (joined) { el.value = joined; el.dispatchEvent(new Event('input')); }
+      else { toast('عددی در گفتار شما تشخیص داده نشد', true); }
+    } else {
+      if (el.value && !el.value.endsWith(' ')) el.value += ' ';
+      el.value += text;
+      el.dispatchEvent(new Event('input'));
+    }
+    toast('متن ثبت شد ✅');
+  }
+
+  // Re-armed on every result tick (interim OR final) — as long as speech keeps
+  // coming in, this keeps pushing the deadline back, so a mid-sentence pause never
+  // ends the recording. Only fires once speech genuinely stops for ~1.1s, which is
+  // long enough to cover natural breathing pauses but short enough to feel responsive.
+  function armSilenceTimer() {
+    if (micSilenceHandle) clearTimeout(micSilenceHandle);
+    micSilenceHandle = setTimeout(() => { try { recognizer.stop(); } catch(e){} }, 1100);
+  }
+
+  recognizer.onresult = (e) => {
+    gotResult = true;
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const chunk = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalTranscript += (finalTranscript ? ' ' : '') + chunk;
+      else interim += chunk;
+    }
+    interimTranscript = interim;
+    armSilenceTimer();
+  };
+  recognizer.onerror = (e) => {
+    gotResult = true;
+    // "no-speech" on the FIRST attempt is usually a spurious mic-warmup hiccup on
+    // mobile Chrome, not an actual absence of speech — silently retry once instead
+    // of showing an error and forcing the person to tap the mic button again.
+    if (e.error === 'no-speech' && retryCount < 1 && !finalTranscript && !interimTranscript) {
+      stopListeningUI(btn);
+      setTimeout(() => startDictation(targetId, btn, retryCount + 1), 250);
+      return;
+    }
+    let msg = 'ورود صوتی ناموفق بود (نیاز به اینترنت دارد)';
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') msg = 'دسترسی به میکروفون مسدود است. لطفاً در تنظیمات مرورگر اجازهٔ میکروفون را بدهید.';
+    else if (e.error === 'no-speech') msg = 'صدایی شنیده نشد. کمی نزدیک‌تر به میکروفون صحبت کنید و دوباره تلاش کنید.';
+    else if (e.error === 'network') msg = 'ورود صوتی نیاز به اتصال اینترنت دارد (ممکن است نیاز به فیلترشکن باشد).';
+    else if (e.error === 'language-not-supported') msg = 'مرورگر شما زبان فارسی را برای ورود صوتی پشتیبانی نمی‌کند. لطفاً آخرین نسخهٔ Google Chrome را امتحان کنید.';
+    else if (e.error === 'aborted') { stopListeningUI(btn); return; } // user/system cancelled — no need to alarm them
+    else if (finalTranscript || interimTranscript) { stopListeningUI(btn); commitToField((finalTranscript + ' ' + interimTranscript).trim()); return; }
+    toast(msg, true);
+  };
+  recognizer.onend = () => {
+    stopListeningUI(btn);
+    const text = (finalTranscript + ' ' + interimTranscript).trim();
+    if (text) commitToField(text);
+  };
+
+  // Outer safety net only, for the case where the mic never produces ANY event at
+  // all (e.g. permission silently denied) — NOT a per-utterance cutoff. The actual
+  // end-of-speech decision now happens via armSilenceTimer() above, which keeps
+  // resetting itself for as long as the person keeps talking.
+  micTimeoutHandle = setTimeout(() => {
+    if (!gotResult) {
+      try { recognizer.stop(); } catch(e){}
+      stopListeningUI(btn);
+      toast('ورود صوتی پاسخی نداد. اگر این فایل را مستقیم از روی کامپیوتر باز کرده‌اید، ممکن است مرورگر اجازهٔ میکروفون ندهد — اجازهٔ دسترسی به میکروفون را در مرورگر بررسی کنید.', true);
+    }
+  }, 20000);
+
+  try { recognizer.start(); } catch(e) { stopListeningUI(btn); toast('خطا در شروع ضبط صدا', true); }
+}
+
+/* ============================================================
+   11b) FULL-FORM VOICE DICTATION (parse one spoken sentence into fields)
+   ============================================================ */
+function toLatinDigits(s) {
+  return String(s||'').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+const DICTATION_ANCHORS = [
+  { key: 'serialNumber', words: ['شماره سریال', 'سریال چک', 'شماره چک', 'چک شماره', 'سریال'] },
+  { key: 'sayadiNumber', words: ['شماره صیادی', 'کد صیادی', 'صیادی'] },
+  { key: 'subscriberName', words: ['نام مشترک', 'نام و نام خانوادگی مشترک', 'مشترک'] },
+  { key: 'fileNumber', words: ['شماره پرونده', 'پرونده'] },
+  { key: 'date', words: ['تاریخ سررسید', 'سررسید', 'تاریخ'] },
+  { key: 'amount', words: ['به مبلغ', 'مبلغ'] },
+  { key: 'bankName', words: ['از بانک', 'بانک'] },
+  { key: 'branch', words: ['شعبه'] },
+  { key: 'category', words: ['بابت'] },
+  { key: 'mobile', words: ['شماره موبایل', 'شماره تلفن همراه', 'تلفن همراه', 'موبایل', 'تلفن'] },
+  { key: 'checkOwnerName', words: ['نام صاحب چک', 'نام صادرکننده چک', 'صادرکننده چک', 'صاحب چک', 'نام صادرکننده'] },
+  { key: 'zone', words: ['مناطق', 'منطقه', 'ناحیه'] },
+  { key: 'desc', words: ['توضیحات', 'بابت توضیحات', 'توضیح'] },
+];
+// Fallback patterns: signals that are unambiguous enough to detect WITHOUT requiring
+// the speaker to say a keyword first (e.g. an 11-digit mobile number starting with 09
+// is recognizable on its own — most people won't say the word "موبایل" before it).
+function findMobileFallback(text) {
+  const latin = toLatinDigits(text);
+  const m = latin.match(/(?:^|[^0-9])(0?9\d{9})(?:[^0-9]|$)/);
+  if (!m) return null;
+  let digits = m[1];
+  if (digits.length === 10) digits = '0' + digits; // spoken without leading zero
+  return digits;
+}
+function findAnchors(text) {
+  let alternatives = [];
+  DICTATION_ANCHORS.forEach(d => d.words.forEach(w => alternatives.push({ key: d.key, word: w })));
+  alternatives.sort((a, b) => b.word.length - a.word.length);
+  const pattern = alternatives.map(a => a.word.replace(/ /g, '\\s+')).join('|');
+  const re = new RegExp('(' + pattern + ')', 'g');
+  const matches = [];
+  let m;
+  while ((m = re.exec(text))) {
+    const matchedWord = m[0];
+    const found = alternatives.find(a => new RegExp('^' + a.word.replace(/ /g, '\\s+') + '$').test(matchedWord));
+    matches.push({ key: found ? found.key : null, start: m.index, end: m.index + matchedWord.length });
+  }
+  return matches;
+}
+function segmentDictation(text) {
+  const anchors = findAnchors(text);
+  const segments = {};
+  for (let i = 0; i < anchors.length; i++) {
+    const a = anchors[i];
+    const segEnd = i + 1 < anchors.length ? anchors[i + 1].start : text.length;
+    const raw = text.slice(a.end, segEnd).trim().replace(/^[,،.\s]+|[,،.\s]+$/g, '');
+    if (!segments[a.key] && raw) segments[a.key] = raw;
+  }
+  return segments;
+}
+function extractFirstNumber(segment) {
+  const latin = toLatinDigits(segment);
+  const m = latin.match(/[0-9]+/);
+  return m ? m[0] : null;
+}
+function parseAmountSegment(segment, fullText) {
+  let value;
+  let num = extractFirstNumber(segment);
+  if (num) {
+    value = parseInt(num, 10);
+    const after = segment.slice(segment.indexOf(num) + num.length, segment.indexOf(num) + num.length + 12);
+    if (/میلیارد/.test(after)) value *= 1000000000;
+    else if (/میلیون/.test(after)) value *= 1000000;
+    else if (/هزار/.test(after)) value *= 1000;
+  } else {
+    // No digits at all in the segment — the amount was fully spoken in words
+    // ("پانزده میلیون"), so fall back to the word parser instead of giving up.
+    value = persianWordsToNumber(segment);
+  }
+  if (value === null || value === undefined || Number.isNaN(value)) return null;
+  // Iranian convention: amounts are often spoken in Toman, but this app stores Rial (1 Toman = 10 Rial)
+  if (/تومان/.test(segment) || (/تومان/.test(fullText) && !/ریال/.test(segment))) value *= 10;
+  return value;
+}
+function parseDateSegment(segment) {
+  if (!segment) return null;
+  const latin = toLatinDigits(segment);
+  const nums = latin.match(/[0-9]+/g) || [];
+  let day = null, year = null;
+  nums.forEach(n => {
+    const v = parseInt(n, 10);
+    if (v > 99) year = v; else if (v >= 1 && v <= 31 && day === null) day = v;
+  });
+  let month = null;
+  JALALI_MONTHS.forEach((name, idx) => { if (segment.includes(name)) month = idx + 1; });
+  if (!day && !month && !year) return null;
+  return { day, month, year };
+}
+function applyDictation(transcript) {
+  const segments = segmentDictation(transcript);
+  const filled = [];
+  if (segments.serialNumber) {
+    const num = extractFirstNumber(segments.serialNumber) || persianWordsToNumber(segments.serialNumber);
+    if (num) { document.getElementById('fSerialNumber').value = String(num); filled.push('شماره سریال'); }
+  }
+  if (segments.amount) {
+    const amt = parseAmountSegment(segments.amount, transcript);
+    if (amt) {
+      document.getElementById('fAmount').value = amt.toLocaleString('en-US');
+      document.getElementById('amountWords').textContent = numberToPersianWords(amt) + ' ریال';
+      filled.push('مبلغ');
+    }
+  }
+  if (segments.subscriberName) { document.getElementById('fSubscriberName').value = segments.subscriberName; filled.push('نام مشترک'); }
+  if (segments.fileNumber) { const n = extractFirstNumber(segments.fileNumber) || persianWordsToNumber(segments.fileNumber); document.getElementById('fFileNumber').value = (n !== null && n !== undefined) ? String(n) : segments.fileNumber; filled.push('پرونده'); }
+  if (segments.bankName) { document.getElementById('fBankName').value = segments.bankName; filled.push('بانک'); }
+  if (segments.branch) { document.getElementById('fBranch').value = segments.branch; filled.push('شعبه'); }
+  if (segments.category) { if (segments.category.includes('فاضلاب')) document.getElementById('fCategory').value = 'فاضلاب'; else if (segments.category.includes('آب')) document.getElementById('fCategory').value = 'آب'; filled.push('بابت'); }
+  // Mobile: prefer a real 11-digit 09xxxxxxxxx match within the anchored segment;
+  // if the anchor word was never said (or matched too little), fall back to scanning
+  // the WHOLE transcript for a standalone mobile-shaped number — this is the fix for
+  // "مناطق/موبایل/نام صاحب چک با قابلیت صوتی پر نمیشه".
+  let mobileFilled = false;
+  if (segments.mobile) {
+    const fromAnchor = findMobileFallback(segments.mobile) || extractFirstNumber(segments.mobile);
+    if (fromAnchor) { document.getElementById('fMobile').value = fromAnchor; filled.push('موبایل'); mobileFilled = true; }
+  }
+  if (!mobileFilled) {
+    const guess = findMobileFallback(transcript);
+    if (guess) { document.getElementById('fMobile').value = guess; filled.push('موبایل (تشخیص خودکار)'); }
+  }
+  if (segments.checkOwnerName) { document.getElementById('fCheckOwnerName').value = segments.checkOwnerName; filled.push('نام صاحب چک'); }
+  if (segments.zone) { document.getElementById('fZone').value = segments.zone; filled.push('مناطق'); }
+  if (segments.sayadiNumber) {
+    const latin = toLatinDigits(segments.sayadiNumber);
+    const m = latin.match(/\d{16}/);
+    if (m) { document.getElementById('fSayadiNumber').value = m[0]; filled.push('شماره صیادی'); }
+  } else {
+    // Sayadi numbers are always exactly 16 digits — unambiguous enough to catch
+    // even without the speaker naming it, same idea as the mobile fallback above.
+    const latinAll = toLatinDigits(transcript);
+    const sayadiGuess = latinAll.match(/\d{16}/);
+    if (sayadiGuess) { document.getElementById('fSayadiNumber').value = sayadiGuess[0]; filled.push('شماره صیادی (تشخیص خودکار)'); }
+  }
+  if (segments.desc) { document.getElementById('fDesc').value = segments.desc; filled.push('توضیحات'); }
+  if (segments.date) {
+    const d = parseDateSegment(segments.date);
+    if (d) {
+      if (d.day) document.getElementById('fDay').value = d.day;
+      if (d.month) document.getElementById('fMonth').value = d.month;
+      if (d.year) document.getElementById('fYear').value = d.year < 100 ? d.year + 1400 : d.year;
+      filled.push('تاریخ');
+    }
+  }
+  checkDuplicate();
+  if (filled.length) {
+    toast('این فیلدها از روی صدا پر شد: ' + filled.join('، ') + ' — لطفاً قبل از ثبت بررسی کنید ✅');
+  } else {
+    toast('چیزی از گفتار شما تشخیص داده نشد. لطفاً واضح‌تر یا با کلیدواژه‌هایی مثل «مبلغ»، «نام مشترک»، «بانک» تکرار کنید.', true);
+  }
+}
+
+let fullDictationRecognizer = null;
+let fullDictationTimeout = null;
+let fullDictationSilenceHandle = null;
+document.getElementById('btnFullDictation').addEventListener('click', () => {
+  if (!speechSupported) { toast('مرورگر شما از ورود صوتی پشتیبانی نمی‌کند. لطفاً Google Chrome را امتحان کنید.', true); return; }
+  const btn = document.getElementById('btnFullDictation');
+  if (fullDictationRecognizer) { try { fullDictationRecognizer.stop(); } catch(e){} }
+  fullDictationRecognizer = initRecognizer();
+  btn.textContent = '🔴 در حال شنیدن... (صحبت کنید)';
+  btn.disabled = true;
+  let got = false;
+  let finalTranscript = '';
+  let interimTranscript = '';
+  // initRecognizer() now returns interimResults=true + continuous=true (shared with
+  // the per-field mic buttons), so we must accumulate across multiple onresult ticks
+  // ourselves and only run applyDictation() ONCE the person has actually finished —
+  // calling it on every partial/interim tick would fill the form with truncated,
+  // half-spoken text while the person is still mid-sentence.
+  function armSilence() {
+    if (fullDictationSilenceHandle) clearTimeout(fullDictationSilenceHandle);
+    fullDictationSilenceHandle = setTimeout(() => { try { fullDictationRecognizer.stop(); } catch(e){} }, 1100);
+  }
+  fullDictationRecognizer.onresult = (e) => {
+    got = true;
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const chunk = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalTranscript += (finalTranscript ? ' ' : '') + chunk;
+      else interim += chunk;
+    }
+    interimTranscript = interim;
+    armSilence();
+  };
+  fullDictationRecognizer.onerror = (e) => {
+    got = true;
+    if (e.error === 'aborted') return; // user/system cancelled mid-flow — not a real error
+    if (finalTranscript || interimTranscript) return; // we still got usable speech before the error; onend will apply it
+    let msg = 'ورود صوتی ناموفق بود (نیاز به اینترنت دارد)';
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') msg = 'دسترسی به میکروفون مسدود است.';
+    else if (e.error === 'no-speech') msg = 'صدایی شنیده نشد. دوباره تلاش کنید.';
+    else if (e.error === 'language-not-supported') msg = 'مرورگر شما زبان فارسی را پشتیبانی نمی‌کند. Google Chrome را امتحان کنید.';
+    toast(msg, true);
+  };
+  fullDictationRecognizer.onend = () => {
+    btn.textContent = '🎙 پر کردن کل فرم با صدا';
+    btn.disabled = false;
+    if (fullDictationTimeout) { clearTimeout(fullDictationTimeout); fullDictationTimeout = null; }
+    if (fullDictationSilenceHandle) { clearTimeout(fullDictationSilenceHandle); fullDictationSilenceHandle = null; }
+    const transcript = (finalTranscript + ' ' + interimTranscript).trim();
+    if (transcript) applyDictation(transcript);
+  };
+  // Outer safety net only (mic never responding at all) — the real end-of-speech
+  // decision happens via armSilence() above, re-armed on every speech tick so a
+  // mid-sentence pause is never mistaken for "done".
+  fullDictationTimeout = setTimeout(() => {
+    if (!got) { try { fullDictationRecognizer.stop(); } catch(e){} toast('پاسخی دریافت نشد. اجازهٔ میکروفون مرورگر را بررسی کنید.', true); }
+  }, 20000);
+  try { fullDictationRecognizer.start(); } catch(e) { btn.textContent = '🎙 پر کردن کل فرم با صدا'; btn.disabled = false; toast('خطا در شروع ضبط صدا', true); }
+});
+
+document.querySelectorAll('.mic-btn').forEach(btn => {
+  if (!speechSupported) { btn.classList.add('voice-unsupported'); btn.title='ورود صوتی در این مرورگر پشتیبانی نمی‌شود'; }
+  btn.addEventListener('click', () => startDictation(btn.dataset.target, btn));
+});
+
+let cachedVoices = [];
+function refreshVoices() { cachedVoices = window.speechSynthesis.getVoices(); }
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) { toast('پخش صوتی در این مرورگر پشتیبانی نمی‌شود', true); return; }
+  window.speechSynthesis.cancel();
+  if (!cachedVoices.length) refreshVoices();
+  const utter = new SpeechSynthesisUtterance(text);
+  const faVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa'));
+  if (faVoice) utter.voice = faVoice;
+  utter.lang = faVoice ? faVoice.lang : 'fa-IR';
+  utter.rate = 0.95;
+  utter.onerror = () => toast('پخش صوتی با خطا مواجه شد. ممکن است سیستم شما صدای فارسی نصب‌شده نداشته باشد.', true);
+  try {
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    toast('پخش صوتی در این محیط امکان‌پذیر نیست.', true);
+  }
+}
+
+function speakForm() {
+  const serialNumber = document.getElementById('fSerialNumber').value.trim() || 'ثبت نشده';
+  const day = document.getElementById('fDay').value, month = document.getElementById('fMonth').selectedOptions[0]?.textContent, year = document.getElementById('fYear').value;
+  const amount = readAmount();
+  const subscriberName = document.getElementById('fSubscriberName').value.trim() || 'ثبت نشده';
+  const bankName = document.getElementById('fBankName').value.trim() || 'ثبت نشده';
+  const branch = document.getElementById('fBranch').value.trim();
+  const text = `شماره سریال ${serialNumber}. تاریخ سررسید ${day} ${month} ${year}. مبلغ ${numberToPersianWords(amount)} ریال. نام مشترک ${subscriberName}. بانک ${bankName}${branch ? ' شعبه ' + branch : ''}.`;
+  speakText(text);
+}
+
+function speakCheck(c) {
+  const text = `شماره سریال ${c.serialNumber}. تاریخ سررسید ${c.jd} ${JALALI_MONTHS[c.jm-1]} ${c.jy}. مبلغ ${numberToPersianWords(c.amount)} ریال. نام مشترک ${c.subscriberName||'نامشخص'}. بانک ${c.bankName||'نامشخص'}${c.branch ? ' شعبه ' + c.branch : ''}. بابت ${c.category||'نامشخص'}. وضعیت ${statusLabel(c.status)}.`;
+  speakText(text);
+}
+
+/* ============================================================
+   12) EVENTS
+   ============================================================ */
+populateMonthSelect();
+populateBatchSelect();
+setTodayDate();
+
+document.getElementById('fAmount').addEventListener('input', (e) => {
+  const digits = e.target.value.replace(/[^0-9]/g,'');
+  e.target.value = digits ? Number(digits).toLocaleString('en-US') : '';
+  document.getElementById('amountWords').textContent = digits ? numberToPersianWords(digits) + ' ریال' : '';
+  checkAmountAnomaly(digits ? parseInt(digits, 10) : 0);
+});
+document.getElementById('fSerialNumber').addEventListener('input', checkDuplicate);
+document.getElementById('fSayadiNumber').addEventListener('input', checkDuplicate);
+
+document.getElementById('batchSelect').addEventListener('change', (e) => {
+  state.activeBatch = e.target.value; saveState(); render();
+});
+document.getElementById('btnNewBatch').addEventListener('click', newBatch);
+document.getElementById('btnToday').addEventListener('click', setTodayDate);
+document.getElementById('btnSave').addEventListener('click', saveCheck);
+document.getElementById('btnClearForm').addEventListener('click', clearForm);
+document.getElementById('btnSpeak').addEventListener('click', speakForm);
+document.getElementById('searchBox').addEventListener('input', render);
+
+document.getElementById('btnExportBatch').addEventListener('click', () => {
+  const b = state.batches.find(x=>x.id===state.activeBatch);
+  exportToExcel(getActiveBatchChecks(), b ? b.name : 'دسته');
+});
+document.getElementById('btnExportAll').addEventListener('click', () => exportToExcel(state.checks, 'همه'));
+document.getElementById('btnPrint').addEventListener('click', () => {
+  const b = state.batches.find(x=>x.id===state.activeBatch);
+  const today = new Date(); const j = gregorianToJalali(today.getFullYear(), today.getMonth()+1, today.getDate());
+  document.getElementById('printDateLine').textContent =
+    `دسته: ${b ? b.name : '-'} | تاریخ چاپ: ${j.year}/${String(j.month).padStart(2,'0')}/${String(j.day).padStart(2,'0')}`;
+  window.print();
+});
+
+document.getElementById('tbody').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const tr = e.target.closest('tr'); const id = tr.dataset.id;
+  if (btn.dataset.act === 'edit') editCheck(id);
+  if (btn.dataset.act === 'del') deleteCheck(id);
+  if (btn.dataset.act === 'speak') { const c = state.checks.find(x=>x.id===id); if(c) speakCheck(c); }
+  if (btn.dataset.act === 'photo') { const c = state.checks.find(x=>x.id===id); if(c && c.photo) viewPhoto(c.photo); }
+  if (btn.dataset.act === 'voicememo') { const c = state.checks.find(x=>x.id===id); if(c && c.voiceNote) openModal('یادداشت صوتی', `<audio controls autoplay style="width:100%;" src="${c.voiceNote}"></audio>`, [{label:'بستن', cls:'btn'}]); }
+});
+
+document.querySelectorAll('thead th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
+    render();
+  });
+});
+
+// Enter key moves to next field
+const formFieldOrder = ['fSubscriberName','fFileNumber','fSerialNumber','fAmount','fDay','fMonth','fYear','fBankName','fBranch','fCategory','fMobile','fCheckOwnerName','fZone','fStatus','fDesc'];
+formFieldOrder.forEach((id, idx) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      const next = document.getElementById(formFieldOrder[idx+1]);
+      if (next) next.focus(); else saveCheck();
+    } else if (e.key === 'Enter' && el.tagName === 'TEXTAREA' && e.ctrlKey) {
+      e.preventDefault(); saveCheck();
+    }
+  });
+});
+
+// Backup / restore
+document.getElementById('btnExportJson').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'پشتیبان-چک‌نگار-' + Date.now() + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  toast('فایل پشتیبان ذخیره شد');
+});
+document.getElementById('btnImportJson').addEventListener('click', () => document.getElementById('fileImport').click());
+document.getElementById('fileImport').addEventListener('change', (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed.batches || !parsed.checks) throw new Error('invalid');
+      openModal('بازیابی پشتیبان', 'این عملیات اطلاعات فعلی را با فایل پشتیبان جایگزین می‌کند. ادامه می‌دهید؟', [
+        {label:'انصراف', cls:'btn'},
+        {label:'بازیابی', cls:'btn btn-primary', action: () => { state = parsed; saveState(); render(); toast('اطلاعات بازیابی شد ✅'); }}
+      ]);
+    } catch(err) { toast('فایل پشتیبان نامعتبر است', true); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* ============================================================
+   13) OFFLINE CHECK SCANNER
+   camera -> opencv (edge detect + perspective correct + enhance) -> tesseract OCR -> parser -> review
+   The check photo is processed entirely in the browser and is never uploaded
+   anywhere. It is destroyed (canvas cleared/resized to 0, Mats .delete()d,
+   camera stream stopped) immediately after text extraction completes.
+   Only the small extracted text fields ever reach the form — never the image.
+   ============================================================ */
+
+// ---- camera module ----
+let scannerStream = null;
+let scannerDetectLoopHandle = null;
+let scannerStableCount = 0;
+let scannerLastQuad = null;
+let scannerLibsLoaded = false;
+let scannerOcrWorker = null;
+
+function loadScriptOnce(url) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${url}"]`)) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('بارگذاری کتابخانه ناموفق بود'));
+    document.head.appendChild(s);
+  });
+}
+function waitForOpenCv(timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const start = Date.now();
+    (function poll() {
+      if (window.cv && window.cv.Mat) return resolve();
+      if (Date.now() - start > timeoutMs) return reject(new Error('بارگذاری OpenCV زمان زیادی برد'));
+      setTimeout(poll, 100);
+    })();
+  });
+}
+async function ensureScannerLibsLoaded(onProgress) {
+  if (scannerLibsLoaded) return;
+  if (navigator.onLine === false) {
+    throw new Error('اینترنت ندارید. اسکنر فعلاً برای اولین بار باید کتابخانه‌های پردازش تصویر را (یک‌بار) از اینترنت بگیرد — لطفاً یک‌بار با اینترنت متصل وصل شوید، سپس دوباره امتحان کنید.');
+  }
+  onProgress && onProgress('در حال بارگذاری کتابخانهٔ پردازش تصویر (یک‌بار، حدود ۸-۱۰ مگابایت)...');
+  // docs.opencv.org is a documentation host, not a CDN built for heavy binary traffic —
+  // it has been unreachable/very slow for many users even with a working internet
+  // connection. jsDelivr (a real multi-region CDN, already used below for tesseract.js)
+  // mirrors the exact same OpenCV.js build under the @techstark/opencv-js npm package,
+  // so we try that FIRST and only fall back to the original host if jsDelivr itself
+  // is blocked on a given network.
+  const OPENCV_MIRRORS = [
+    'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.min.js',
+    'https://docs.opencv.org/4.10.0/opencv.js',
+  ];
+  let lastErr = null;
+  let loaded = false;
+  for (const url of OPENCV_MIRRORS) {
+    try {
+      await loadScriptOnce(url);
+      await waitForOpenCv(20000);
+      loaded = true;
+      break;
+    } catch (e) { lastErr = e; }
+  }
+  if (!loaded) {
+    throw new Error('بارگذاری کتابخانهٔ پردازش تصویر (OpenCV) از هر دو منبع ناموفق بود. این یعنی یا اینترنت ندارید یا شبکه/فیلترشکن شما هم jsDelivr و هم docs.opencv.org را مسدود کرده. اتصال اینترنت یا تنظیمات شبکه را بررسی کنید.');
+  }
+  onProgress && onProgress('در حال بارگذاری موتور تشخیص متن...');
+  try {
+    await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  } catch (e) {
+    throw new Error('بارگذاری موتور تشخیص متن (Tesseract) ناموفق بود. اینترنت یا دسترسی به cdn.jsdelivr.net را بررسی کنید.');
+  }
+  scannerLibsLoaded = true;
+}
+async function startScannerCamera() {
+  const video = document.getElementById('scannerVideo');
+  scannerStream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+    audio: false
+  });
+  video.srcObject = scannerStream;
+  await video.play();
+}
+function stopScannerCamera() {
+  if (scannerStream) { scannerStream.getTracks().forEach(t => t.stop()); scannerStream = null; }
+  const video = document.getElementById('scannerVideo');
+  if (video) video.srcObject = null;
+  if (scannerDetectLoopHandle) { clearTimeout(scannerDetectLoopHandle); scannerDetectLoopHandle = null; }
+}
+
+// ---- opencv processing module ----
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function orderQuadPoints(pts) {
+  const sorted = pts.slice().sort((a, b) => a.y - b.y);
+  const top = sorted.slice(0, 2).sort((a, b) => a.x - b.x);
+  const bottom = sorted.slice(2, 4).sort((a, b) => a.x - b.x);
+  return [top[0], top[1], bottom[1], bottom[0]]; // tl, tr, br, bl
+}
+function findDocumentQuad(cv, srcMat) {
+  let gray = new cv.Mat(), blurred = new cv.Mat(), edges = new cv.Mat();
+  let contours = new cv.MatVector(), hierarchy = new cv.Mat();
+  let bestQuad = null;
+  try {
+    cv.cvtColor(srcMat, gray, cv.COLOR_RGBA2GRAY);
+    cv.GaussianBlur(gray, blurred, new cv.Size(5, 5), 0);
+    cv.Canny(blurred, edges, 50, 150);
+    cv.findContours(edges, contours, hierarchy, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
+    let maxArea = 0;
+    const imgArea = srcMat.cols * srcMat.rows;
+    for (let i = 0; i < contours.size(); i++) {
+      const cnt = contours.get(i);
+      const area = cv.contourArea(cnt);
+      if (area < imgArea * 0.15) { cnt.delete(); continue; }
+      let approx = new cv.Mat();
+      cv.approxPolyDP(cnt, approx, 0.02 * cv.arcLength(cnt, true), true);
+      if (approx.rows === 4 && area > maxArea) {
+        maxArea = area;
+        if (bestQuad) bestQuad.delete();
+        bestQuad = approx;
+      } else { approx.delete(); }
+      cnt.delete();
+    }
+  } finally {
+    gray.delete(); blurred.delete(); edges.delete(); contours.delete(); hierarchy.delete();
+  }
+  if (!bestQuad) return null;
+  const data = bestQuad.data32S;
+  const pts = [{x:data[0],y:data[1]},{x:data[2],y:data[3]},{x:data[4],y:data[5]},{x:data[6],y:data[7]}];
+  bestQuad.delete();
+  return pts;
+}
+function perspectiveCorrect(cv, srcMat, quad) {
+  const o = orderQuadPoints(quad);
+  const outW = Math.round(Math.max(dist(o[0],o[1]), dist(o[3],o[2])));
+  const outH = Math.round(Math.max(dist(o[0],o[3]), dist(o[1],o[2])));
+  const srcTri = cv.matFromArray(4, 1, cv.CV_32FC2, [o[0].x,o[0].y, o[1].x,o[1].y, o[2].x,o[2].y, o[3].x,o[3].y]);
+  const dstTri = cv.matFromArray(4, 1, cv.CV_32FC2, [0,0, outW,0, outW,outH, 0,outH]);
+  const M = cv.getPerspectiveTransform(srcTri, dstTri);
+  const dst = new cv.Mat();
+  cv.warpPerspective(srcMat, dst, M, new cv.Size(outW, outH));
+  srcTri.delete(); dstTri.delete(); M.delete();
+  return dst;
+}
+function resizeMaxDim(cv, srcMat, maxDim) {
+  const { cols, rows } = srcMat;
+  if (Math.max(cols, rows) <= maxDim) return srcMat.clone();
+  const scale = maxDim / Math.max(cols, rows);
+  const dst = new cv.Mat();
+  cv.resize(srcMat, dst, new cv.Size(Math.round(cols*scale), Math.round(rows*scale)));
+  return dst;
+}
+function enhanceForOcr(cv, srcMat) {
+  let gray = new cv.Mat();
+  cv.cvtColor(srcMat, gray, srcMat.channels() === 4 ? cv.COLOR_RGBA2GRAY : cv.COLOR_BGR2GRAY);
+  try {
+    let claheOut = new cv.Mat();
+    const clahe = new cv.CLAHE(2.0, new cv.Size(8,8));
+    clahe.apply(gray, claheOut);
+    clahe.delete();
+    let thresh = new cv.Mat();
+    cv.adaptiveThreshold(claheOut, thresh, 255, cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY, 31, 10);
+    let denoised = new cv.Mat();
+    cv.medianBlur(thresh, denoised, 3);
+    gray.delete(); claheOut.delete(); thresh.delete();
+    return denoised;
+  } catch (e) {
+    console.warn('enhanceForOcr fallback (using plain grayscale):', e.message);
+    return gray;
+  }
+}
+
+// ---- ocr module ----
+async function ensureOcrWorker() {
+  if (scannerOcrWorker) return scannerOcrWorker;
+  scannerOcrWorker = await Tesseract.createWorker('fas+eng');
+  // PSM 3 (fully-automatic page segmentation, Tesseract's default) assumes
+  // continuous paragraph text. A check's printed fields are sparse and scattered
+  // (amount box, date box, bank name, signature line are all separate islands of
+  // text), so PSM 3 frequently finds little or nothing on a real check photo even
+  // when the image is sharp — this was a root cause of "OCR doesn't read the check
+  // at all". PSM 11 (sparse text, no particular order) is built for exactly this.
+  try { await scannerOcrWorker.setParameters({ tessedit_pageseg_mode: '11', preserve_interword_spaces: '1' }); } catch (e) { /* older tesseract.js: ignore */ }
+  return scannerOcrWorker;
+}
+async function runOcr(canvasEl, onProgress) {
+  const worker = await ensureOcrWorker();
+  if (worker.setProgressHandler) { try { worker.setProgressHandler(onProgress); } catch(e){} }
+  const { data } = await worker.recognize(canvasEl);
+  return data;
+}
+
+// ---- parser module ----
+function parseCheckOcrText(rawText) {
+  const text = String(rawText || '');
+  const fields = { serialNumber:null, sayadiNumber:null, date:null, amount:null, bankName:null };
+  const confidence = {};
+  const usedSpans = [];
+  const claim = (m) => usedSpans.push([m.index, m.index + m[0].length]);
+  const isUsed = (m) => usedSpans.some(([s,e]) => m.index < e && m.index + m[0].length > s);
+
+  const sayadiMatch = text.match(/\d{16}/);
+  if (sayadiMatch) { fields.sayadiNumber = sayadiMatch[0]; confidence.sayadiNumber = 85; claim(sayadiMatch); }
+
+  const dateMatch = text.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+  if (dateMatch) {
+    let y = parseInt(dateMatch[3], 10); if (y < 100) y += 1400;
+    fields.date = { day: parseInt(dateMatch[1],10), month: parseInt(dateMatch[2],10), year: y };
+    confidence.date = 65; claim(dateMatch);
+  }
+
+  const bankNames = ['ملی','سپه','صادرات','تجارت','ملت','مسکن','کشاورزی','رفاه','پارسیان','پاسارگاد','سامان','سینا','اقتصاد نوین','شهر','دی','کارآفرین','انصار','پست بانک','توسعه تعاون','صنعت و معدن','گردشگری','ایران زمین','آینده','خاورمیانه'];
+  for (const b of bankNames) { if (text.includes(b)) { fields.bankName = b; confidence.bankName = 75; break; } }
+
+  const numVal = (m) => parseInt(m[0].replace(/,/g,''), 10);
+  const allNumbers = [...text.matchAll(/[\d,]{3,}/g)].filter(m => !isUsed(m) && !isNaN(numVal(m)));
+
+  // Amount: a comma-formatted number, or one immediately followed by a currency word,
+  // is a much stronger signal than "biggest remaining number" (which often picks a serial/sequence number instead).
+  let amountMatch = allNumbers.find(m => m[0].includes(','));
+  if (!amountMatch) {
+    amountMatch = allNumbers.find(m => /^.{0,10}(ریال|تومان)/.test(text.slice(m.index + m[0].length, m.index + m[0].length + 14)));
+  }
+  if (!amountMatch) {
+    amountMatch = allNumbers.filter(m => m[0].replace(/,/g,'').length >= 5).sort((a,b) => numVal(b)-numVal(a))[0];
+  }
+  if (amountMatch) { fields.amount = numVal(amountMatch); confidence.amount = amountMatch[0].includes(',') ? 55 : 35; claim(amountMatch); }
+
+  // Serial number: from whatever digits are left, prefer one near the word "شماره"
+  const remaining = [...text.matchAll(/\d{4,8}/g)].filter(m => !isUsed(m));
+  let serialMatch = remaining.find(m => /شماره[^\n]{0,6}$/.test(text.slice(Math.max(0, m.index-10), m.index)));
+  if (!serialMatch) serialMatch = remaining[0];
+  if (serialMatch) { fields.serialNumber = serialMatch[0]; confidence.serialNumber = 50; }
+
+  return { fields, confidence };
+}
+
+// ---- scanner UI controller ----
+function showScannerView(view) {
+  ['Camera','Processing','Review','Error'].forEach(v => {
+    const el = document.getElementById('scanner'+v+'View');
+    if (el) el.classList.toggle('hidden', v !== view);
+  });
+}
+function scannerSetStatus(text) { const el = document.getElementById('scannerStatusBadge'); if (el) el.textContent = text; }
+function scannerSetProgress(pct, text) {
+  const bar = document.getElementById('scannerProgressBar'); if (bar) bar.style.width = pct + '%';
+  if (text) { const t = document.getElementById('scannerProcessingText'); if (t) t.textContent = text; }
+}
+function scannerShowError(msg) {
+  cleanupScannerResources();
+  showScannerView('Error');
+  document.getElementById('scannerErrorText').textContent = msg;
+}
+function quadMovement(a, b) { let t=0; for (let i=0;i<4;i++) t += dist(a[i],b[i]); return t/4; }
+function drawOverlay(canvas, video, quad) {
+  canvas.width = video.clientWidth; canvas.height = video.clientHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (!quad || !video.videoWidth) return;
+  const sx = canvas.width / video.videoWidth, sy = canvas.height / video.videoHeight;
+  ctx.strokeStyle = '#22d3c8'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  quad.forEach((p,i) => { const x=p.x*sx, y=p.y*sy; if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.closePath(); ctx.stroke();
+}
+
+async function openScanner() {
+  document.getElementById('scannerModal').classList.remove('hidden');
+  showScannerView('Camera');
+  scannerSetStatus('در حال آماده‌سازی دوربین...');
+  try {
+    await startScannerCamera();
+    scannerSetStatus('چک را مقابل دوربین نگه دارید');
+    ensureScannerLibsLoaded(scannerSetStatus).then(startDetectionLoop)
+      .catch((e) => scannerSetStatus((e && e.message ? e.message : 'کتابخانهٔ تشخیص بارگذاری نشد') + ' — برای ادامهٔ دستی، دکمهٔ «ثبت عکس» را بزنید.'));
+  } catch (e) {
+    let msg = 'دسترسی به دوربین ممکن نشد.';
+    if (e.name === 'NotAllowedError') msg = 'اجازهٔ دوربین رد شد. لطفاً در تنظیمات مرورگر اجازه دهید.';
+    else if (e.name === 'NotFoundError') msg = 'دوربینی پیدا نشد.';
+    scannerShowError(msg);
+  }
+}
+function startDetectionLoop() {
+  const video = document.getElementById('scannerVideo');
+  const overlay = document.getElementById('scannerOverlay');
+  scannerStableCount = 0; scannerLastQuad = null;
+  function loop() {
+    if (!scannerStream) return;
+    if (video.videoWidth > 0 && window.cv) {
+      try {
+        const tmp = document.getElementById('scannerProcessCanvas');
+        tmp.width = video.videoWidth; tmp.height = video.videoHeight;
+        tmp.getContext('2d').drawImage(video, 0, 0, tmp.width, tmp.height);
+        const mat = cv.imread(tmp);
+        const quad = findDocumentQuad(cv, mat);
+        mat.delete();
+        drawOverlay(overlay, video, quad);
+        if (quad) {
+          const moved = scannerLastQuad ? quadMovement(quad, scannerLastQuad) : Infinity;
+          scannerStableCount = moved < 12 ? scannerStableCount + 1 : 0;
+          scannerLastQuad = quad;
+          scannerSetStatus(scannerStableCount >= 5 ? 'در حال ثبت خودکار...' : 'چک شناسایی شد — نگه دارید');
+          if (scannerStableCount >= 5) { captureAndProcess(quad); return; }
+        } else { scannerStableCount = 0; scannerLastQuad = null; scannerSetStatus('چک را مقابل دوربین نگه دارید'); }
+      } catch (e) { /* keep loop alive across transient per-frame CV errors */ }
+    }
+    scannerDetectLoopHandle = setTimeout(loop, 250);
+  }
+  loop();
+}
+async function captureAndProcess(quad) {
+  if (scannerDetectLoopHandle) { clearTimeout(scannerDetectLoopHandle); scannerDetectLoopHandle = null; }
+  const video = document.getElementById('scannerVideo');
+  const captureCanvas = document.getElementById('scannerCaptureCanvas');
+  captureCanvas.width = video.videoWidth || 640; captureCanvas.height = video.videoHeight || 480;
+  captureCanvas.getContext('2d').drawImage(video, 0, 0, captureCanvas.width, captureCanvas.height);
+
+  stopScannerCamera(); // security: stop camera the instant we have the frame
+  showScannerView('Processing');
+  scannerSetProgress(5, 'در حال پردازش تصویر...');
+
+  let srcMat=null, corrected=null, resized=null, enhanced=null;
+  try {
+    if (!window.cv) await ensureScannerLibsLoaded((m)=>scannerSetProgress(10,m));
+    srcMat = cv.imread(captureCanvas);
+    scannerSetProgress(20, 'در حال یافتن لبه‌های چک...');
+    const detectedQuad = (quad && quad.length===4) ? quad : findDocumentQuad(cv, srcMat);
+    corrected = detectedQuad ? perspectiveCorrect(cv, srcMat, detectedQuad) : srcMat.clone();
+    scannerSetProgress(40, 'در حال بهبود کیفیت تصویر...');
+    resized = resizeMaxDim(cv, corrected, 1600);
+    enhanced = enhanceForOcr(cv, resized);
+
+    const outCanvas = document.getElementById('scannerProcessCanvas');
+    cv.imshow(outCanvas, enhanced);
+
+    scannerSetProgress(55, 'در حال تشخیص متن (OCR)...');
+    const ocrData = await runOcr(outCanvas, (m) => {
+      if (m && m.status === 'recognizing text') scannerSetProgress(55 + Math.round((m.progress||0)*40), 'در حال تشخیص متن... ' + Math.round((m.progress||0)*100) + '٪');
+    });
+    scannerSetProgress(98, 'در حال استخراج اطلاعات...');
+    showReview(parseCheckOcrText(ocrData.text));
+  } catch (e) {
+    // Surface the REAL failure reason instead of always blaming lighting — a missing
+    // library (no internet / blocked CDN) and a bad photo are very different problems
+    // and need different user actions. This was previously always shown as a lighting
+    // issue even when the true cause was "OpenCV/Tesseract never loaded".
+    const knownMsg = (e && e.message && /اینترنت|بارگذاری|OpenCV|Tesseract/.test(e.message)) ? e.message : null;
+    scannerShowError(knownMsg || 'پردازش تصویر با خطا مواجه شد. لطفاً دوباره با نور بهتر و در کادر کامل چک امتحان کنید.');
+  } finally {
+    [srcMat, corrected, resized, enhanced].forEach(m => { if (m && m.delete) { try { m.delete(); } catch(e){} } });
+    captureCanvas.getContext('2d').clearRect(0,0,captureCanvas.width,captureCanvas.height);
+    captureCanvas.width = 0; captureCanvas.height = 0;
+  }
+}
+function confidenceStyle(score) {
+  if (score == null) return 'border-color:var(--border);';
+  if (score >= 75) return 'border-color:var(--success);box-shadow:0 0 0 1px var(--success) inset;';
+  if (score >= 45) return 'border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;';
+  return 'border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset;';
+}
+let scannerLastParsed = null;
+function showReview(parsed) {
+  scannerLastParsed = parsed;
+  const { fields, confidence } = parsed;
+  const rows = [
+    ['serialNumber','شماره سریال', fields.serialNumber],
+    ['sayadiNumber','شماره صیادی (۱۶ رقم)', fields.sayadiNumber],
+    ['date','تاریخ', fields.date ? `${fields.date.day}/${fields.date.month}/${fields.date.year}` : null],
+    ['amount','مبلغ عددی', fields.amount ? fmtNum(fields.amount) : null],
+    ['bankName','بانک', fields.bankName],
+  ];
+  document.getElementById('scannerReviewFields').innerHTML = rows.map(([key,label,val]) => `
+    <div class="field">
+      <label>${label}</label>
+      <input type="text" id="scanField_${key}" value="${val ? xmlEscapeHtml(String(val)) : ''}"
+        style="${confidenceStyle(confidence[key])}"
+        placeholder="تشخیص داده نشد — دستی وارد کنید">
+    </div>`).join('');
+  showScannerView('Review');
+}
+function cleanupScannerResources() {
+  stopScannerCamera();
+  ['scannerCaptureCanvas','scannerProcessCanvas'].forEach(id => {
+    const c = document.getElementById(id);
+    if (c) { try { c.getContext('2d').clearRect(0,0,c.width,c.height); } catch(e){} c.width = 0; c.height = 0; }
+  });
+  scannerLastQuad = null; scannerStableCount = 0;
+}
+function closeScanner() {
+  cleanupScannerResources();
+  document.getElementById('scannerModal').classList.add('hidden');
+}
+
+document.getElementById('btnScannerCapture').addEventListener('click', () => captureAndProcess(scannerLastQuad));
+document.getElementById('btnScannerCancel').addEventListener('click', closeScanner);
+document.getElementById('btnScannerErrorClose').addEventListener('click', closeScanner);
+document.getElementById('btnScannerRetry').addEventListener('click', openScanner);
+document.getElementById('btnScannerApply').addEventListener('click', () => {
+  const serial = document.getElementById('scanField_serialNumber').value.trim();
+  const sayadi = toLatinDigits(document.getElementById('scanField_sayadiNumber').value.trim());
+  const amount = document.getElementById('scanField_amount').value.replace(/[^0-9]/g,'');
+  const bank = document.getElementById('scanField_bankName').value.trim();
+  const dateStr = document.getElementById('scanField_date').value.trim();
+  if (serial) document.getElementById('fSerialNumber').value = serial;
+  if (sayadi) document.getElementById('fSayadiNumber').value = sayadi;
+  if (amount) {
+    document.getElementById('fAmount').value = Number(amount).toLocaleString('en-US');
+    document.getElementById('fAmount').dispatchEvent(new Event('input'));
+  }
+  if (bank) document.getElementById('fBankName').value = bank;
+  if (dateStr) {
+    const parts = dateStr.split('/').map(s => parseInt(s,10));
+    if (parts.length === 3 && !parts.some(isNaN)) {
+      document.getElementById('fDay').value = parts[0];
+      document.getElementById('fMonth').value = parts[1];
+      document.getElementById('fYear').value = parts[2];
+    }
+  }
+  toast('فیلدها از روی اسکن پر شد — لطفاً قبل از ثبت یک‌بار دیگر بررسی کنید ✅');
+  closeScanner();
+  checkDuplicate();
+});
+document.getElementById('btnOpenScanner').addEventListener('click', () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('این مرورگر امکان استفاده از دوربین را ندارد', true); return; }
+  if (!window.WebAssembly) { toast('این مرورگر از پردازش تصویر آفلاین پشتیبانی نمی‌کند', true); return; }
+  openScanner();
+});
+window.addEventListener('beforeunload', () => {
+  cleanupScannerResources();
+  if (scannerOcrWorker) { try { scannerOcrWorker.terminate(); } catch(e){} }
+});
+
+render();
+</script>
+</body>
+</html>
